@@ -109,7 +109,7 @@
           "sameAs": [
             "https://www.facebook.com/sahabvoyages",
             "https://www.instagram.com/sahabvoyages",
-            "https://www.tiktok.com/@sahab_voyages"
+            "https://www.tiktok.com/@sahab_voyages?_r=1&_t=ZS-9BDPAlY5mTe"
           ],
           "aggregateRating": {
             "@type": "AggregateRating",
@@ -1115,6 +1115,11 @@
                     <span id="currentLang">FR</span>
                 </button>
                 
+                <!-- TikTok Button -->
+                <a href="https://www.tiktok.com/@sahab_voyages?_r=1&_t=ZS-9BDPAlY5mTe" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-black text-white hover:bg-gray-800 transition flex items-center justify-center shadow-md hover:scale-105" title="Suivez-nous sur TikTok" aria-label="TikTok Sahab Voyages" onclick="trackEvent('click_tiktok_nav')">
+                    <i class="fab fa-tiktok text-lg"></i>
+                </a>
+
                 <!-- WhatsApp Button -->
                 <a href="https://wa.me/212623945729" target="_blank" class="bg-green-600 text-white px-6 py-2 rounded-full hover:bg-green-700 transition flex items-center gap-2" data-i18n="nav.whatsapp" onclick="trackEvent('click_whatsapp_nav')">
                     <i class="fab fa-whatsapp"></i> <span>WhatsApp</span>
@@ -1122,7 +1127,10 @@
             </div>
             
             <!-- Mobile Menu Button -->
-            <div class="flex items-center gap-4 md:hidden">
+            <div class="flex items-center gap-3 md:hidden">
+                <a href="https://www.tiktok.com/@sahab_voyages?_r=1&_t=ZS-9BDPAlY5mTe" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-black text-white flex items-center justify-center shadow" title="TikTok" aria-label="TikTok" onclick="trackEvent('click_tiktok_nav')">
+                    <i class="fab fa-tiktok text-base"></i>
+                </a>
                 <button class="lang-switcher text-sm" onclick="toggleLanguage()">
                     <i class="fas fa-globe"></i>
                     <span id="currentLangMobile">FR</span>
@@ -1204,7 +1212,11 @@
                     </div>
                 </a>
                 
-                <a href="https://wa.me/212623945729" target="_blank" class="mt-4 bg-gradient-to-r from-green-500 to-green-600 text-white text-center py-3 rounded-lg font-bold hover:shadow-lg transition flex items-center justify-center gap-2" onclick="trackEvent('click_whatsapp_mobile')">
+                <a href="https://www.tiktok.com/@sahab_voyages?_r=1&_t=ZS-9BDPAlY5mTe" target="_blank" rel="noopener noreferrer" class="mt-4 bg-black text-white text-center py-3 rounded-lg font-bold hover:bg-gray-900 transition flex items-center justify-center gap-2 shadow" onclick="trackEvent('click_tiktok_mobile')">
+                    <i class="fab fa-tiktok text-xl"></i> <span>TikTok @sahab_voyages</span>
+                </a>
+                
+                <a href="https://wa.me/212623945729" target="_blank" class="mt-2 bg-gradient-to-r from-green-500 to-green-600 text-white text-center py-3 rounded-lg font-bold hover:shadow-lg transition flex items-center justify-center gap-2" onclick="trackEvent('click_whatsapp_mobile')">
                     <i class="fab fa-whatsapp text-xl"></i> <span data-i18n="nav.whatsapp">Contact WhatsApp</span>
                 </a>
             </div>
@@ -1405,6 +1417,17 @@
                                     <i class="fab fa-whatsapp text-2xl"></i> <span data-i18n="estimator.cta_wa">تأكيد الحجز والاستفسار عبر واتساب</span>
                                 </button>
                             </div>
+                        </div>
+
+                        <!-- Exclusive Promo Tag inside Estimator -->
+                        <div class="mt-4 pt-3 border-t border-blue-800/40 flex flex-wrap items-center justify-between gap-3 text-xs text-blue-100">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-amber-400 text-slate-900 font-black px-2 py-0.5 rounded text-[11px] shadow-sm uppercase tracking-wider">🎁 -6% PROMO</span>
+                                <span data-i18n="estimator.promo_notice">Profitez de -6% sur votre premier devis Omra ou voyage (chambre complète).</span>
+                            </div>
+                            <a href="https://wa.me/212623945729?text=Bonjour%2C%20je%20souhaite%20b%C3%A9n%C3%A9ficier%20de%20la%20r%C3%A9duction%20exclusive%20de%20-6%25%20sur%20mon%20premier%20devis%20(chambre%20compl%C3%A8te)" target="_blank" class="text-amber-300 hover:text-white font-bold underline transition flex items-center gap-1.5" onclick="trackEvent('estimator_promo_click')">
+                                <i class="fab fa-whatsapp"></i> <span data-i18n="estimator.promo_claim">Activer -6% sur WhatsApp</span>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -2775,9 +2798,14 @@
                     <p class="text-lg text-gray-700 mb-4" data-i18n="vlogs.cta_text">
                         Vous souhaitez apparaître dans nos prochains vlogs ou partager votre expérience ? Contactez-nous !
                     </p>
-                    <a href="https://wa.me/212623945729" target="_blank" class="inline-flex items-center gap-2 bg-blue-700 hover:bg-blue-800 text-white font-bold py-3 px-8 rounded-full transition shadow-lg text-lg" onclick="trackEvent('vlog_cta')">
-                        <i class="fab fa-whatsapp"></i> <span data-i18n="vlogs.cta_btn">Participez à nos vlogs</span>
-                    </a>
+                    <div class="flex flex-wrap items-center justify-center gap-4">
+                        <a href="https://www.tiktok.com/@sahab_voyages?_r=1&_t=ZS-9BDPAlY5mTe" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 bg-black hover:bg-gray-800 text-white font-bold py-3.5 px-8 rounded-full transition shadow-lg text-lg hover:scale-105" onclick="trackEvent('vlog_tiktok')">
+                            <i class="fab fa-tiktok text-xl text-red-400"></i> <span data-i18n="vlogs.tiktok_btn">Suivez nos vidéos sur TikTok</span>
+                        </a>
+                        <a href="https://wa.me/212623945729" target="_blank" class="inline-flex items-center gap-2 bg-blue-700 hover:bg-blue-800 text-white font-bold py-3.5 px-8 rounded-full transition shadow-lg text-lg" onclick="trackEvent('vlog_cta')">
+                            <i class="fab fa-whatsapp text-xl"></i> <span data-i18n="vlogs.cta_btn">Participez à nos vlogs</span>
+                        </a>
+                    </div>
                 </div>
             </div>
 
@@ -2852,7 +2880,7 @@
                 "sameAs": [
                     "https://www.facebook.com/sahabvoyages",
                     "https://www.instagram.com/sahabvoyages",
-                    "https://www.tiktok.com/@sahab_voyages"
+                    "https://www.tiktok.com/@sahab_voyages?_r=1&_t=ZS-9BDPAlY5mTe"
                 ],
                 "priceRange": "$$",
                 "aggregateRating": {
@@ -3057,14 +3085,25 @@
                 </div>
                 
                 
-    <!-- Email & Hours -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Email, Horaires & TikTok -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div class="contact-info-card">
                         <div class="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center mb-4">
                             <i class="fas fa-envelope text-red-600 text-xl"></i>
                         </div>
                         <h3 class="text-xl font-bold mb-3" data-i18n="contact.email_title">Email</h3>
                         <p class="text-gray-700"><a href="mailto:agencesahab@gmail.com" class="hover:text-red-700 break-all">agencesahab@gmail.com</a></p>
+                    </div>
+
+                    <div class="contact-info-card">
+                        <div class="w-12 h-12 rounded-full bg-black text-white flex items-center justify-center mb-4 shadow-md">
+                            <i class="fab fa-tiktok text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">TikTok Officiel</h3>
+                        <p class="text-gray-700 mb-3 text-sm" data-i18n="contact.tiktok_desc">Vidéos, conseils et vlogs en direct</p>
+                        <a href="https://www.tiktok.com/@sahab_voyages?_r=1&_t=ZS-9BDPAlY5mTe" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-black hover:bg-gray-800 text-white font-bold px-4 py-2 rounded-xl text-sm transition shadow" onclick="trackEvent('contact_tiktok')">
+                            <i class="fab fa-tiktok"></i> @sahab_voyages
+                        </a>
                     </div>
                     
                     <div class="contact-info-card">
@@ -3181,10 +3220,10 @@
                         </div>
                     </div>
                     <div class="flex gap-3 pt-2">
-                        <a href="https://www.tiktok.com/@sahab_voyages" target="_blank" class="w-8 h-8 rounded-lg bg-gray-900 hover:bg-white hover:text-black flex items-center justify-center transition" title="TikTok"><i class="fab fa-tiktok"></i></a>
-                        <a href="https://www.instagram.com/sahabvoyages" target="_blank" class="w-8 h-8 rounded-lg bg-gray-900 hover:bg-white hover:text-pink-600 flex items-center justify-center transition" title="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="https://wa.me/212623945729" target="_blank" class="w-8 h-8 rounded-lg bg-gray-900 hover:bg-white hover:text-green-600 flex items-center justify-center transition" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                        <a href="https://www.facebook.com/sahabvoyages" target="_blank" class="w-8 h-8 rounded-lg bg-gray-900 hover:bg-white hover:text-blue-600 flex items-center justify-center transition" title="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.tiktok.com/@sahab_voyages?_r=1&_t=ZS-9BDPAlY5mTe" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-gray-900 hover:bg-white hover:text-black flex items-center justify-center transition" title="TikTok @sahab_voyages" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://www.instagram.com/sahabvoyages" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-gray-900 hover:bg-white hover:text-pink-600 flex items-center justify-center transition" title="Instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/212623945729" target="_blank" class="w-8 h-8 rounded-lg bg-gray-900 hover:bg-white hover:text-green-600 flex items-center justify-center transition" title="WhatsApp" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://www.facebook.com/sahabvoyages" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-gray-900 hover:bg-white hover:text-blue-600 flex items-center justify-center transition" title="Facebook" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
                     </div>
                 </div>
             </div>
@@ -3267,11 +3306,15 @@
 
     <!-- IMPROVEMENT: Exit intent modal -->
     <div id="exitModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:9999; align-items:center; justify-content:center;">
-        <div style="background:white; border-radius:20px; padding:30px; max-width:400px; text-align:center; position:relative;">
-            <span id="closeExitModal" style="position:absolute; top:10px; right:15px; font-size:28px; cursor:pointer; color:#888;">&times;</span>
-            <h3 style="color:var(--sahab-blue); font-weight:800; margin-bottom:10px;">🎁 Réduction exclusive !</h3>
-            <p>Profitez de <strong>-10%</strong> sur votre premier devis Omra ou voyage. Offre limitée.</p>
-            <a href="https://wa.me/212623945729?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20l'offre%20de%20r%C3%A9duction%20de%2010%25" target="_blank" class="btn-action" style="margin-top:15px;" onclick="trackEvent('exit_modal_click'); document.getElementById('exitModal').style.display='none';">Obtenir -10% sur WhatsApp</a>
+        <div style="background:white; border-radius:24px; padding:32px 28px; max-width:420px; text-align:center; position:relative; box-shadow:0 25px 50px -12px rgba(0,0,0,0.25); border:2px solid #fbbf24;">
+            <span id="closeExitModal" style="position:absolute; top:12px; right:16px; font-size:28px; cursor:pointer; color:#888; line-height:1;">&times;</span>
+            <div style="width:64px; height:64px; margin:0 auto 16px; border-radius:50%; background:#fef3c7; display:flex; align-items:center; justify-content:center; font-size:32px;">🎁</div>
+            <h3 style="color:var(--sahab-blue); font-weight:900; font-size:22px; margin-bottom:10px;" data-i18n="exit_modal.title">🎁 Réduction exclusive !</h3>
+            <p style="color:#4b5563; font-size:15px; line-height:1.6; margin-bottom:8px;" data-i18n="exit_modal.text">Profitez de <strong>-6%</strong> sur votre premier devis Omra ou voyage. Offre limitée (chambre complète).</p>
+            <p style="color:#d97706; font-size:12px; font-weight:700; margin-bottom:16px;" data-i18n="exit_modal.badge">⚡ Offre valable pour toute réservation immédiate</p>
+            <a href="https://wa.me/212623945729?text=Bonjour%2C%20je%20souhaite%20profiter%20de%20la%20r%C3%A9duction%20exclusive%20de%20-6%25%20sur%20mon%20premier%20devis%20Omra%20ou%20voyage%20(chambre%20compl%C3%A8te)" target="_blank" class="btn-action" style="margin-top:5px; width:100%; display:inline-flex; align-items:center; justify-content:center; gap:8px; font-weight:800; padding:14px 20px; border-radius:14px; background:#16a34a; color:white; text-decoration:none;" onclick="trackEvent('exit_modal_click'); document.getElementById('exitModal').style.display='none';">
+                <i class="fab fa-whatsapp" style="font-size:20px;"></i> <span data-i18n="exit_modal.button">Obtenir -6% sur WhatsApp</span>
+            </a>
         </div>
     </div>
     <script>
@@ -3298,8 +3341,11 @@ const translations = {
     fr: {
         // 🎁
         'exit_modal.title': '🎁 Réduction exclusive !',
-'exit_modal.text': 'Profitez de -10% sur votre premier devis Omra ou voyage. Offre limitée.',
-'exit_modal.button': 'Obtenir -10% sur WhatsApp',
+        'exit_modal.text': 'Profitez de -6% sur votre premier devis Omra ou voyage. Offre limitée (chambre complète).',
+        'exit_modal.badge': '⚡ Offre valable pour toute réservation immédiate',
+        'exit_modal.button': 'Obtenir -6% sur WhatsApp',
+        'estimator.promo_notice': 'Profitez de -6% sur votre premier devis Omra ou voyage (chambre complète).',
+        'estimator.promo_claim': 'Activer -6% sur WhatsApp',
         // Navigation
         // Navigation & Share
         'footer.quick_nav': 'Navigation',
@@ -3440,6 +3486,8 @@ const translations = {
         'vlogs.subtitle': 'Découvrez des témoignages, conseils de voyage et moments forts de nos circuits Omra, Hajj et séjours touristiques. Des images authentiques pour vous inspirer avant votre départ.',
         'vlogs.cta_text': 'Vous souhaitez apparaître dans nos prochains vlogs ou partager votre expérience ? Contactez-nous !',
         'vlogs.cta_btn': 'Participez à nos vlogs',
+        'vlogs.tiktok_btn': 'Suivez nos vidéos sur TikTok',
+        'contact.tiktok_desc': 'Vidéos, conseils et vlogs en direct',
         
         // Contact
         'contact.title': 'Prêt à organiser votre voyage ? Contactez nos experts',
@@ -3592,8 +3640,11 @@ const translations = {
     ar: {
         // 🎁
         'exit_modal.title': '🎁 خصم حصري!',
-'exit_modal.text': 'استفد من خصم -10% على أول طلب عمرة أو رحلة. عرض محدود.',
-'exit_modal.button': 'احصل على -10% عبر واتساب',
+        'exit_modal.text': 'استفد من خصم -6% على أول طلب عمرة أو رحلة. عرض محدود (غرفة كاملة).',
+        'exit_modal.badge': '⚡ عرض خاص ساري للحجز الفوري',
+        'exit_modal.button': 'احصل على -6% عبر واتساب',
+        'estimator.promo_notice': 'استفد من خصم -6% على أول طلب عمرة أو رحلة (غرفة كاملة).',
+        'estimator.promo_claim': 'تفعيل خصم -6% عبر واتساب',
         // Navigation
         // Navigation & Share
         'footer.quick_nav': 'صفحات الموقع',
@@ -3736,6 +3787,8 @@ const translations = {
         'vlogs.subtitle': 'اكتشف شهادات حقيقية، نصائح سفر ولحظات مميزة من رحلات العمرة والحج والجولات السياحية. صور حقيقية لإلهامك قبل انطلاق رحلتك.',
         'vlogs.cta_text': 'هل ترغب في الظهور في فيديوهاتنا القادمة أو مشاركة تجربتك؟ تواصل معنا!',
         'vlogs.cta_btn': 'شارك في فيديوهاتنا',
+        'vlogs.tiktok_btn': 'تابع فيديوهاتنا على تيك توك',
+        'contact.tiktok_desc': 'فيديوهات ونصائح وفلوغات حية من الحرمين',
         
         // Contact (arabe)
         'contact.title': 'مستعد لتنظيم رحلتك؟ تواصل مع خبرائنا',
