@@ -342,24 +342,13 @@
     <meta property="og:site_name" content="Sahab Voyages">
     
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://www.sahabvoyages.ma/">
-    <meta property="twitter:title" content="Omra Maroc 2026 - 2027 | Prix dès 14 200 DH - Sahab Voyages">
-    <meta property="twitter:description" content="Omra Novembre 2026 dès 14 200 DH vol direct الخطوط السعودية، فنادق مكة والمدينة وتأطير ديني متكامل.">
-    <meta property="twitter:image" content="https://res.cloudinary.com/cproxotd/image/upload/v1790705839/WhatsApp_Image_2026-09-29_at_10.40.37.jpg">
-    <meta property="twitter:player" content="https://res.cloudinary.com/dkusr0hu1/video/upload/v1775205536/%D9%88%D9%83%D8%A7%D9%84%D8%A9_%D8%A3%D8%B3%D9%81%D8%A7%D8%B1_%D8%B3%D8%AD%D8%A7%D8%A8_%D8%A8%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D9%88%D8%B5%D9%8A_%D9%85%D9%88%D8%AC%D9%88%D8%AF_%D9%85%D9%88%D9%82%D8%B9%D9%87%D9%85_%D8%A8%D8%A7%D9%84%D8%AE%D8%B1%D9%8A%D8%B7%D8%A9_%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D9%87%D9%85_%D8%B1%D8%A7%D9%82%D9%8A_%D8%B3%D8%AD%D8%A7%D8%A8_zwdnzo.mp4">
-
-    <!-- IMPROVEMENT: Twitter summary_large_image card avec joueur -->
-    <meta name="twitter:card" content="player">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@sahabvoyages">
-    <meta name="twitter:title" content="Vidéos Omra 2027 - Sahab Voyages">
-    <meta name="twitter:description" content="Découvrez nos vlogs et témoignages sur l'Omra, le Hajj et les voyages organisés.">
-    
-    <!-- Geo / Local Business -->
-    <meta name="geo.placename" content="Casablanca, Maroc">
-    <meta name="geo.region" content="MA-CAS">
-    <meta name="ICBM" content="33.5731, -7.5898">
-    
+    <meta name="twitter:url" content="https://www.sahabvoyages.ma/">
+    <meta name="twitter:title" content="Omra Maroc 2026 - 2027 | Prix dès 14 200 DH - Sahab Voyages">
+    <meta name="twitter:description" content="Omra Novembre 2026 dès 14 200 DH vol direct الخطوط السعودية، فنادق مكة والمدينة وتأطير ديني متكامل.">
+    <meta name="twitter:image" content="https://res.cloudinary.com/cproxotd/image/upload/v1790705839/WhatsApp_Image_2026-09-29_at_10.40.37.jpg">
+
     <!-- ========== AJOUTS SEO ET PERFORMANCE CORE WEB VITALS ========== -->
     <meta name="revisit-after" content="3 days">
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
@@ -374,6 +363,12 @@
     <link rel="preconnect" href="https://connect.facebook.net">
     <meta name="format-detection" content="telephone=no">
     <meta name="theme-color" content="#004aad">
+
+    <!-- Vercel Web Analytics (Static HTML) -->
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
     
     <!-- Scripts et styles -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -389,35 +384,52 @@
             --sahab-gold: #c5a059;
             --sahab-green: #25d366;
             --sahab-dark: #0b1c2f;
+            --header-offset: 110px;
         }
         
-        /* Language Direction */
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        /* Language Direction & Fluid Fonts */
         [lang="fr"] { 
             direction: ltr; 
-            font-family: 'Montserrat', sans-serif; 
+            font-family: 'Montserrat', system-ui, -apple-system, sans-serif; 
         }
         [lang="ar"] { 
             direction: rtl; 
-            font-family: 'Cairo', sans-serif; 
-            text-align: right; 
+            font-family: 'Cairo', system-ui, -apple-system, sans-serif; 
+            text-align: right;
         }
         
         body { 
             background-color: #ffffff; 
-            scroll-behavior: smooth;
+            color: #1e293b;
+            line-height: 1.6;
             overflow-x: hidden;
+            margin: 0;
+        }
+        [lang="ar"] body {
+            line-height: 1.75;
+        }
+
+        main#mainContent {
+            padding-top: var(--header-offset);
         }
         
         /* ========== NAVIGATION ========== */
-        
-        /* Navigation active indicator */
         .nav-link {
             position: relative;
-            padding: 0.5rem 0.25rem;
+            padding: 0.45rem 0.25rem;
             transition: color 0.2s ease;
             text-decoration: none;
             display: inline-flex;
             align-items: center;
+            white-space: nowrap;
+            font-size: 0.94rem;
+            line-height: 1.25;
         }
         .nav-link.active-link {
             color: var(--sahab-blue) !important;
@@ -426,8 +438,8 @@
         .nav-link.active-link::after {
             content: '';
             position: absolute;
-            bottom: -4px;
-            left: 0;
+            bottom: -3px;
+            inset-inline-start: 0;
             width: 100%;
             height: 3px;
             background: linear-gradient(90deg, var(--sahab-blue), var(--sahab-gold));
@@ -441,15 +453,13 @@
             background-color: #eff6ff !important;
             color: var(--sahab-blue) !important;
             font-weight: 900 !important;
-            border-left: 4px solid var(--sahab-blue);
-        }
-        [dir="rtl"] .mobile-nav-link.active-link {
-            border-left: none;
-            border-right: 4px solid var(--sahab-blue);
+            border-inline-start: 4px solid var(--sahab-blue);
         }
         .btn-copy-card-link {
             cursor: pointer;
             transition: all 0.2s ease;
+            min-width: 46px;
+            min-height: 46px;
         }
         .btn-copy-card-link:hover {
             background-color: #dbeafe;
@@ -459,15 +469,17 @@
         /* Toast notification */
         #toastNotification {
             transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            max-width: calc(100vw - 2rem);
         }
 
         .nav-logo { 
-            height: 110px; 
+            height: 82px; 
             width: auto; 
-            transition: transform 0.3s; 
+            transition: transform 0.3s ease; 
+            object-fit: contain;
         }
         .nav-logo:hover { 
-            transform: scale(1.05); 
+            transform: scale(1.04); 
         }
         
         /* ========== HERO SECTION ========== */
@@ -475,7 +487,8 @@
             background-image: url('https://res.cloudinary.com/dkusr0hu1/image/upload/v1773095627/Omra_2026_Prix_Omra_Voyage_Omra_Agence_Omra-_Prix_Omra_2026_Prix_Omra_Omra_2026_wmyq3g.png');
             background-size: cover;
             background-position: center;
-            height: 100vh;
+            min-height: clamp(490px, calc(100svh - 115px), 800px);
+            padding: 3rem 1.25rem 5.5rem;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -484,7 +497,29 @@
         .hero-overlay {
             position: absolute;
             inset: 0;
-            background: rgba(0, 0, 0, 0.15);
+            background: linear-gradient(180deg, rgba(6, 20, 48, 0.56) 0%, rgba(6, 20, 48, 0.44) 50%, rgba(6, 20, 48, 0.72) 100%);
+        }
+        .hero-section h1 {
+            font-size: clamp(1.65rem, 4.1vw, 3.85rem);
+            line-height: 1.22;
+            letter-spacing: -0.015em;
+            max-width: 68rem;
+            margin-inline: auto;
+        }
+        [lang="ar"] .hero-section h1 {
+            line-height: 1.32;
+            letter-spacing: 0;
+        }
+        .hero-section .hero-subtitle-text {
+            font-size: clamp(0.95rem, 1.55vw, 1.25rem);
+            line-height: 1.65;
+            max-width: 48rem;
+            margin-inline: auto;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+        }
+        .hero-cta-btn {
+            font-size: clamp(1rem, 1.5vw, 1.2rem);
+            padding: clamp(0.85rem, 1.5vw, 1.15rem) clamp(1.75rem, 3.2vw, 2.75rem);
         }
         
         /* ========== OFFRE CARDS ========== */
@@ -492,31 +527,35 @@
             background: white;
             border-radius: 20px;
             overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.07);
             transition: all 0.3s ease;
-            border: 1px solid #f0f0f0;
+            border: 1px solid #e2e8f0;
             display: flex;
             flex-direction: column;
             height: 100%;
             cursor: pointer;
         }
         .offer-card:hover { 
-            transform: translateY(-8px); 
-            box-shadow: 0 20px 45px rgba(0, 74, 173, 0.16); 
+            transform: translateY(-6px); 
+            box-shadow: 0 20px 45px rgba(0, 74, 173, 0.14); 
             border-color: #cbd5e1;
         }
         .offer-card .p-8 {
             display: flex;
             flex-direction: column;
             flex-grow: 1;
-            padding: 1.75rem !important;
+            padding: 1.25rem 1.35rem 1.35rem !important;
+        }
+        .offer-card h3 {
+            font-size: clamp(1.05rem, 1.4vw, 1.22rem);
+            line-height: 1.38;
         }
         
         .image-container {
             width: 100%;
-            height: 300px;
-            padding: 12px;
-            background: #fff;
+            height: 270px;
+            padding: 10px;
+            background: #f8fafc;
         }
         .image-container img {
             width: 100%;
@@ -529,17 +568,17 @@
             transform: scale(1.02);
         }
         
-        /* UNIFIED BUTTON STYLING - ALL BUTTONS SAME COLOR, SAME SIZE, NEAT & CLEAN */
+        /* UNIFIED BUTTON STYLING - FLUID & RESPONSIVE */
         .btn-action, .btn-visa {
             background-color: var(--sahab-blue) !important;
             color: #ffffff !important;
-            min-height: 48px;
-            height: 48px;
-            padding: 12px 20px;
+            min-height: 46px;
+            height: auto;
+            padding: 10px 16px;
             border-radius: 12px;
             text-align: center;
             font-weight: 800;
-            font-size: 15px;
+            font-size: clamp(0.84rem, 1.2vw, 0.94rem);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -551,7 +590,7 @@
             text-decoration: none;
             border: none;
             cursor: pointer;
-            line-height: 1.2;
+            line-height: 1.3;
         }
         .btn-action:hover, .btn-visa:hover {
             background-color: #003680 !important;
@@ -566,13 +605,14 @@
         /* ========== TABS ========== */
         .section-tab {
             cursor: pointer;
-            padding: 10px 16px;
+            padding: 10px 18px;
             border-radius: 50px;
             font-weight: 800;
-            transition: 0.3s;
+            transition: 0.25s ease;
             border: 2px solid #e5e7eb;
             white-space: nowrap;
-            font-size: 14px;
+            font-size: 0.875rem;
+            flex-shrink: 0;
         }
         .active-tab { 
             background: var(--sahab-blue); 
@@ -590,56 +630,75 @@
         
         /* ========== CLIENT PHOTOS ========== */
         .client-photo-card {
-            border-radius: 30px;
+            border-radius: 24px;
             overflow: hidden;
-            box-shadow: 0 15px 45px rgba(0,0,0,0.12);
-            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-            border: 8px solid #fff;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 6px solid #fff;
             position: relative;
             background: white;
         }
+        .client-photo-card img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            display: block;
+        }
         .client-photo-card:hover {
             transform: scale(1.02);
-            box-shadow: 0 20px 50px rgba(0,74,173,0.2);
+            box-shadow: 0 20px 50px rgba(0,74,173,0.18);
         }
         
-        /* ========== FLOATING WHATSAPP BUTTONS ========== */
+        /* ========== FLOATING WHATSAPP & BACK TO TOP BUTTONS ========== */
         .floating-container {
             position: fixed;
-            bottom: 140px;
-            right: 30px;
+            bottom: 92px;
+            inset-inline-end: 20px;
             z-index: 999;
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            align-items: center;
+            gap: 12px;
         }
         .float-btn {
-            width: 60px;
-            height: 60px;
+            width: 56px;
+            height: 56px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
-            font-size: 28px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            font-size: 26px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.28);
             cursor: pointer;
-            transition: 0.3s;
+            transition: 0.3s ease;
             text-decoration: none;
+            border: none;
         }
         .btn-wa-float { 
             background: #25d366; 
         }
         .btn-wa-float:hover { 
             background: #1da851; 
-            transform: scale(1.1);
+            transform: scale(1.08);
         }
-        .btn-wa-float2 { 
-            background: var(--sahab-blue); 
+        .btn-top-float {
+            width: 44px;
+            height: 44px;
+            font-size: 16px;
+            background: var(--sahab-blue);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px);
         }
-        .btn-wa-float2:hover { 
-            background: #003d8f; 
-            transform: scale(1.1);
+        .btn-top-float.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+        .btn-top-float:hover {
+            background: #003580;
+            transform: translateY(-2px);
         }
         
         /* ========== CONTACT PAGE ========== */
@@ -647,36 +706,32 @@
             border-radius: 20px;
             overflow: hidden;
             box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-            height: 400px;
+            height: 380px;
         }
         .contact-info-card {
             background: white;
             border-radius: 20px;
-            padding: 30px;
+            padding: 24px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.08);
             transition: transform 0.3s;
             height: 100%;
         }
         .contact-info-card:hover { 
-            transform: translateY(-5px); 
+            transform: translateY(-4px); 
         }
         
         /* ========== FAQ SECTION ========== */
         .faq-item {
             background: #f8fafc;
             border-radius: 20px;
-            padding: 25px;
-            margin-bottom: 20px;
-            border-right: 6px solid var(--sahab-blue);
+            padding: 20px 22px;
+            margin-bottom: 16px;
+            border-inline-start: 6px solid var(--sahab-blue);
             box-shadow: 0 5px 15px rgba(0,0,0,0.03);
             transition: 0.3s;
         }
         .faq-item:hover {
             box-shadow: 0 10px 25px rgba(0,74,173,0.1);
-        }
-        [lang="ar"] .faq-item {
-            border-right: none;
-            border-left: 6px solid var(--sahab-blue);
         }
 
         /* ========== ESTIMATOR & CALCULATOR ========== */
@@ -709,6 +764,7 @@
             height: 22px;
             accent-color: var(--sahab-blue);
             cursor: pointer;
+            flex-shrink: 0;
         }
         .checklist-item.checked {
             opacity: 0.7;
@@ -726,11 +782,17 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 12px;
+        }
+        .faq-accordion-header h4 {
+            font-size: clamp(1rem, 1.6vw, 1.22rem);
+            line-height: 1.45;
         }
         .faq-accordion-chevron {
             transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             color: var(--sahab-blue);
+            flex-shrink: 0;
         }
         .faq-accordion-body {
             max-height: 0;
@@ -740,9 +802,9 @@
             margin-top: 0;
         }
         .faq-item.open .faq-accordion-body {
-            max-height: 600px;
+            max-height: 700px;
             opacity: 1;
-            margin-top: 14px;
+            margin-top: 12px;
         }
         .faq-item.open .faq-accordion-chevron {
             transform: rotate(180deg);
@@ -779,128 +841,118 @@
         /* ========== BLOG SECTION ========== */
         .blog-article {
             background: #ffffff;
-            border-radius: 40px;
-            box-shadow: 0 25px 50px rgba(0,0,0,0.05);
-            padding: 40px;
-            margin-top: 40px;
+            border-radius: 32px;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.05);
+            padding: clamp(1.35rem, 3.5vw, 2.75rem);
+            margin-top: 1.25rem;
         }
-        /* IMPROVEMENT: styling for the new H2 blog title to match original H1 */
         .blog-article .blog-h1-style {
-            font-size: 2.5rem;
+            font-size: clamp(1.5rem, 3.2vw, 2.35rem);
+            line-height: 1.3;
             font-weight: 900;
             color: var(--sahab-blue);
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.25rem;
             display: block;
         }
         .blog-article h2 {
-            font-size: 2rem;
+            font-size: clamp(1.25rem, 2.4vw, 1.8rem);
+            line-height: 1.35;
             font-weight: 800;
             color: var(--sahab-dark);
-            margin: 2rem 0 1rem;
+            margin: 1.75rem 0 0.9rem;
             border-bottom: 3px solid var(--sahab-gold);
-            padding-bottom: 0.5rem;
+            padding-bottom: 0.45rem;
         }
         .blog-article h3 {
-            font-size: 1.5rem;
+            font-size: clamp(1.08rem, 1.8vw, 1.35rem);
+            line-height: 1.4;
             font-weight: 700;
             color: var(--sahab-blue);
-            margin: 1.5rem 0 1rem;
+            margin: 1.35rem 0 0.75rem;
         }
         .blog-article p {
-            font-size: 1.1rem;
+            font-size: clamp(0.96rem, 1.3vw, 1.08rem);
             line-height: 1.8;
             color: #374151;
-            margin-bottom: 1.2rem;
+            margin-bottom: 1.1rem;
         }
         .blog-article ul, .blog-article ol {
-            margin: 1rem 0 1.5rem 2rem;
+            margin: 0.85rem 0 1.35rem;
+            padding-inline-start: 1.5rem;
         }
+        .blog-article ul { list-style-type: disc; }
+        .blog-article ol { list-style-type: decimal; }
         .blog-article li {
-            font-size: 1.1rem;
+            font-size: clamp(0.95rem, 1.25vw, 1.06rem);
+            line-height: 1.7;
             margin-bottom: 0.5rem;
         }
         .blog-tip {
             background: #f0f9ff;
-            border-left: 6px solid var(--sahab-blue);
-            padding: 20px;
+            border-inline-start: 6px solid var(--sahab-blue);
+            padding: 18px 20px;
             border-radius: 16px;
-            margin: 25px 0;
+            margin: 22px 0;
         }
         
-        /* ========== VLOGS SECTION (NOUVEAU) ========== */
+        /* ========== VLOGS SECTION ========== */
         .vlog-card {
             background: white;
             border-radius: 24px;
             overflow: hidden;
-            box-shadow: 0 20px 35px -10px rgba(0,0,0,0.1);
+            box-shadow: 0 16px 32px -10px rgba(0,0,0,0.1);
             transition: transform 0.3s, box-shadow 0.3s;
             height: 100%;
+            display: flex;
+            flex-direction: column;
         }
         .vlog-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 25px 40px -12px rgba(0,74,173,0.25);
+            transform: translateY(-6px);
+            box-shadow: 0 25px 40px -12px rgba(0,74,173,0.22);
         }
-        .video-container {
-            position: relative;
-            padding-bottom: 56.25%; /* 16:9 */
-            height: 0;
-            overflow: hidden;
-            background: #000;
-        }
-        .video-container video {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        .video-container iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: 0;
-        }
-        /* Style pour les vidéos 9/16 (portrait) */
         .video-container-portrait {
             position: relative;
-            padding-bottom: 177.78%; /* 9/16 = 0.5625 ratio hauteur/largeur inversé => 16/9 = 177.78% */
-            height: 0;
+            aspect-ratio: 9 / 16;
+            max-height: 460px;
+            width: 100%;
             overflow: hidden;
-            background: #000;
+            background: #0b1120;
         }
         .video-container-portrait video,
         .video-container-portrait iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
             width: 100%;
             height: 100%;
             border: 0;
             object-fit: cover;
+            display: block;
         }
         .vlog-content {
-            padding: 1.5rem;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
         }
         .vlog-title {
-            font-size: 1.25rem;
+            font-size: 1.08rem;
+            line-height: 1.45;
             font-weight: 800;
             color: var(--sahab-blue);
             margin-bottom: 0.5rem;
         }
         .vlog-meta {
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: #6b7280;
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.65rem;
             display: flex;
-            gap: 1rem;
+            flex-wrap: wrap;
+            gap: 0.85rem;
         }
         .vlog-description {
             color: #4b5563;
-            line-height: 1.5;
+            font-size: 0.9rem;
+            line-height: 1.6;
             margin-bottom: 1rem;
+            flex-grow: 1;
         }
         
         /* ========== TABS CONTAINER ========== */
@@ -908,7 +960,7 @@
             display: flex;
             overflow-x: auto;
             gap: 8px;
-            padding-bottom: 10px;
+            padding-bottom: 8px;
             justify-content: center;
             -webkit-overflow-scrolling: touch;
             scrollbar-width: none;
@@ -922,21 +974,25 @@
             background: white;
             border: 2px solid #e5e7eb;
             border-radius: 50px;
-            padding: 8px 15px;
-            font-weight: bold;
-            display: flex;
+            padding: 7px 14px;
+            font-weight: 800;
+            font-size: 0.875rem;
+            display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             cursor: pointer;
-            transition: all 0.3s;
+            transition: all 0.25s;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
         .lang-switcher:hover { 
             border-color: var(--sahab-blue); 
+            color: var(--sahab-blue);
         }
         
         /* ========== MOBILE MENU ========== */
         #mobileMenu {
-            max-height: 85vh;
+            max-height: calc(100svh - 72px);
             overflow-y: auto;
             scrollbar-width: thin;
         }
@@ -951,90 +1007,91 @@
             border-radius: 10px; 
         }
         
-        /* ========== RESPONSIVE DESIGN ========== */
+        /* ========== RESPONSIVE BREAKPOINTS ========== */
+        @media (max-width: 1024px) {
+            .nav-logo {
+                height: 68px;
+            }
+            .image-container {
+                height: 245px;
+            }
+        }
+
         @media (max-width: 768px) {
             .nav-logo { 
-                height: 80px; 
+                height: 54px; 
             }
             .tabs-container {
                 justify-content: flex-start;
-                padding-left: 10px;
-                padding-right: 10px;
+                padding-inline: 4px;
                 gap: 6px;
             }
             .section-tab {
-                padding: 8px 12px;
-                font-size: 12px;
+                padding: 8px 14px;
+                font-size: 13px;
                 font-weight: 700;
             }
-            .hero-section h1 { 
-                font-size: 3.5rem !important;
+            .hero-section {
+                min-height: clamp(440px, 68svh, 580px);
+                padding: 2.5rem 1rem 5rem;
             }
-            .hero-section p { 
-                font-size: 1.5rem !important; 
+            .image-container {
+                height: 230px;
+            }
+            .contact-map {
+                height: 300px;
             }
             .floating-container {
-                bottom: 120px;
-                right: 20px;
+                bottom: 84px;
+                inset-inline-end: 14px;
+                gap: 10px;
             }
             .float-btn {
-                width: 55px;
-                height: 55px;
-                font-size: 24px;
+                width: 50px;
+                height: 50px;
+                font-size: 22px;
             }
-            .blog-article {
-                padding: 20px;
-            }
-            .blog-article .blog-h1-style {
-                font-size: 1.8rem;
-            }
-            .blog-article h2 {
-                font-size: 1.5rem;
+            .btn-top-float {
+                width: 40px;
+                height: 40px;
+                font-size: 14px;
             }
         }
         
-@media (max-width: 480px) {
-    .hero-section h1 { 
-        font-size: 2rem !important; 
-    }
-    .hero-section p { 
-        font-size: 1.1rem !important; 
-    }
-    .floating-container {
-        bottom: 110px;
-        right: 15px;
-    }
-    .float-btn {
-        width: 50px;
-        height: 50px;
-        font-size: 22px;
-    }
-    .trust-badge {
-        bottom: 15px;
-        left: 10px;
-        right: 10px;
-        font-size: 0.75rem;
-        padding: 6px 12px;
-        justify-content: center;
-        text-align: center;
-    }
-}
+        @media (max-width: 480px) {
+            .hero-section {
+                min-height: 430px;
+                padding: 2.25rem 0.85rem 4.75rem;
+            }
+            .trust-badge {
+                bottom: 14px;
+                left: 12px;
+                right: 12px;
+                font-size: 0.75rem;
+                padding: 6px 12px;
+                justify-content: center;
+                text-align: center;
+            }
+            .faq-item {
+                padding: 16px 15px;
+                border-radius: 16px;
+            }
+        }
+
         /* ========== ANIMATIONS ========== */
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
+            from { opacity: 0; transform: translateY(16px); }
             to { opacity: 1; transform: translateY(0); }
         }
         .fade-in {
-            animation: fadeIn 0.8s ease forwards;
+            animation: fadeIn 0.6s ease forwards;
         }
         
-        /* IMPROVEMENT: Boutons micro-interaction (effet enfoncé) */
         .btn-action:active, .btn-visa:active, .float-btn:active, .lang-switcher:active {
-            transform: scale(0.95);
+            transform: scale(0.96);
             transition: transform 0.1s;
         }
         
-        /* IMPROVEMENT: Squelette de chargement (shimmer) */
         .image-container.skeleton {
             background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
             background-size: 200% 100%;
@@ -1045,34 +1102,35 @@
             100% { background-position: -200% 0; }
         }
         
-        /* Barre de progression du scroll */
+        /* Barre de progression du scroll intégrée au header */
         #scroll-progress {
-            position: fixed;
-            top: 112px;
-            left: 0;
+            position: absolute;
+            bottom: 0;
+            inset-inline-start: 0;
             height: 3px;
-            background: var(--sahab-gold);
+            background: linear-gradient(90deg, var(--sahab-gold), #fbbf24);
             z-index: 60;
             width: 0%;
             opacity: 0;
-            transition: opacity 0.3s, width 0.2s ease;
+            transition: opacity 0.25s, width 0.15s ease;
         }
+
         /* Badge de confiance sur le hero */
         .trust-badge {
             position: absolute;
-            bottom: 30px;
-            left: 30px;
-            background: rgba(255,255,255,0.9);
-            backdrop-filter: blur(5px);
+            bottom: 20px;
+            inset-inline-start: 24px;
+            background: rgba(255,255,255,0.94);
+            backdrop-filter: blur(6px);
             padding: 8px 16px;
-            border-radius: 30px;
-            font-weight: 700;
-            font-size: 0.9rem;
+            border-radius: 9999px;
+            font-weight: 800;
+            font-size: 0.85rem;
             color: var(--sahab-blue);
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 6px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            gap: 8px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.2);
             z-index: 10;
         }
         .trust-badge i {
@@ -1082,173 +1140,248 @@
 </head>
 <body lang="fr">
 
-    <!-- IMPROVEMENT: Barre de progression de défilement -->
-    <div id="scroll-progress"></div>
-
-    <!-- ========== URGENCY BANNER ========== -->
-    <div class="bg-amber-400 text-black py-3 text-center font-bold text-sm md:text-base fixed top-28 w-full z-40 shadow-md" data-i18n="urgency.banner">
-        ⏳ Places limitées pour l'Omra Ramadan 2027 – Réservez maintenant !
-    </div>
-
-    <!-- ========== NAVIGATION ========== -->
-    <nav class="bg-white/95 backdrop-blur-md shadow-md fixed top-0 w-full z-50">
-        <div class="max-w-7xl mx-auto px-6 h-28 flex justify-between items-center">
-            <!-- Logo -->
-            <a href="#home" class="flex items-center gap-4 cursor-pointer no-underline shrink-0" onclick="navigateToSection(event, 'home')">
-                <img src="https://res.cloudinary.com/dkusr0hu1/image/upload/v1766748193/LOGO_SAHAB_cr3qjr.png" alt="Sahab Logo" class="nav-logo" width="110" height="110">
-            </a>
-            
-            <!-- Desktop Menu -->
-            <div class="hidden md:flex gap-6 lg:gap-8 font-bold items-center text-base lg:text-lg">
-                <a href="#home" onclick="navigateToSection(event, 'home')" class="nav-link hover:text-blue-700 transition" data-nav="home" data-i18n="nav.home">Accueil</a>
-                <a href="#about" onclick="navigateToSection(event, 'about')" class="nav-link hover:text-blue-700 transition" data-nav="about" data-i18n="nav.about">À Propos</a>
-                <a href="#offers" onclick="navigateToSection(event, 'offers')" class="nav-link hover:text-blue-700 transition" data-nav="offers" data-i18n="nav.offers">Nos Offres</a>
-                <a href="#guide" onclick="navigateToSection(event, 'guide')" class="nav-link hover:text-blue-700 transition" data-nav="guide" data-i18n="nav.guide">Guide & Valise</a>
-                <a href="#faq" onclick="navigateToSection(event, 'faq')" class="nav-link hover:text-blue-700 transition" data-nav="faq" data-i18n="nav.faq">FAQ</a>
-                <a href="#blog" onclick="navigateToSection(event, 'blog')" class="nav-link hover:text-blue-700 transition" data-nav="blog" data-i18n="nav.blog">Blog</a>
-                <a href="#vlogs" onclick="navigateToSection(event, 'vlogs')" class="nav-link hover:text-blue-700 transition" data-nav="vlogs" data-i18n="nav.vlogs">Vlogs</a>
-                <a href="#contact" onclick="navigateToSection(event, 'contact')" class="nav-link hover:text-blue-700 transition" data-nav="contact" data-i18n="nav.contact">Contact</a>
-                
-                <!-- Language Switcher -->
-                <button class="lang-switcher" onclick="toggleLanguage()">
-                    <i class="fas fa-globe"></i>
-                    <span id="currentLang">FR</span>
-                </button>
-                
-                <!-- TikTok Button -->
-                <a href="https://www.tiktok.com/@sahab_voyages?_r=1&_t=ZS-9BDPAlY5mTe" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-black text-white hover:bg-gray-800 transition flex items-center justify-center shadow-md hover:scale-105" title="Suivez-nous sur TikTok" aria-label="TikTok Sahab Voyages" onclick="trackEvent('click_tiktok_nav')">
-                    <i class="fab fa-tiktok text-lg"></i>
+    <!-- ========== UNIFIED FIXED HEADER (NAV + URGENCY BANNER) ========== -->
+    <header id="siteHeader" class="fixed top-0 left-0 right-0 w-full z-50 bg-white/95 backdrop-blur-md shadow-md">
+        <nav aria-label="Navigation principale">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 sm:h-20 xl:h-24 flex justify-between items-center gap-2">
+                <!-- Logo (preserved at start position: top-left LTR / top-right RTL) -->
+                <a href="#home" class="flex items-center gap-3 cursor-pointer no-underline shrink-0" onclick="navigateToSection(event, 'home')">
+                    <img src="https://res.cloudinary.com/dkusr0hu1/image/upload/v1766748193/LOGO_SAHAB_cr3qjr.png" alt="Sahab Voyages Logo" class="nav-logo" width="110" height="110">
                 </a>
+                
+                <!-- Desktop Menu (xl+ so links never wrap or crowd tablets/small laptops) -->
+                <div class="hidden xl:flex gap-4 2xl:gap-6 font-bold items-center">
+                    <a href="#home" onclick="navigateToSection(event, 'home')" class="nav-link hover:text-blue-700 transition" data-nav="home" data-i18n="nav.home">Accueil</a>
+                    <a href="#about" onclick="navigateToSection(event, 'about')" class="nav-link hover:text-blue-700 transition" data-nav="about" data-i18n="nav.about">À Propos</a>
+                    <a href="#offers" onclick="navigateToSection(event, 'offers')" class="nav-link hover:text-blue-700 transition" data-nav="offers" data-i18n="nav.offers">Nos Offres</a>
+                    <a href="#guide" onclick="navigateToSection(event, 'guide')" class="nav-link hover:text-blue-700 transition" data-nav="guide" data-i18n="nav.guide">Guide & Valise</a>
+                    <a href="#faq" onclick="navigateToSection(event, 'faq')" class="nav-link hover:text-blue-700 transition" data-nav="faq" data-i18n="nav.faq">FAQ</a>
+                    <a href="#blog" onclick="navigateToSection(event, 'blog')" class="nav-link hover:text-blue-700 transition" data-nav="blog" data-i18n="nav.blog">Blog</a>
+                    <a href="#vlogs" onclick="navigateToSection(event, 'vlogs')" class="nav-link hover:text-blue-700 transition" data-nav="vlogs" data-i18n="nav.vlogs">Vlogs</a>
+                    <a href="#contact" onclick="navigateToSection(event, 'contact')" class="nav-link hover:text-blue-700 transition" data-nav="contact" data-i18n="nav.contact">Contact</a>
+                    
+                    <!-- Language Switcher -->
+                    <button type="button" class="lang-switcher" onclick="toggleLanguage()" aria-label="Changer de langue">
+                        <i class="fas fa-globe"></i>
+                        <span id="currentLang">FR</span>
+                    </button>
+                    
+                    <!-- TikTok Button -->
+                    <a href="https://www.tiktok.com/@sahab_voyages?_r=1&_t=ZS-9BDPAlY5mTe" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-black text-white hover:bg-gray-800 transition flex items-center justify-center shadow-md hover:scale-105 shrink-0" title="Suivez-nous sur TikTok" aria-label="TikTok Sahab Voyages" onclick="trackEvent('click_tiktok_nav')">
+                        <i class="fab fa-tiktok text-base"></i>
+                    </a>
 
-                <!-- WhatsApp Button -->
-                <a href="https://wa.me/212623945729" target="_blank" class="bg-green-600 text-white px-6 py-2 rounded-full hover:bg-green-700 transition flex items-center gap-2" data-i18n="nav.whatsapp" onclick="trackEvent('click_whatsapp_nav')">
-                    <i class="fab fa-whatsapp"></i> <span>WhatsApp</span>
-                </a>
+                    <!-- WhatsApp Button (data-i18n on inner span so icon is never wiped) -->
+                    <a href="https://wa.me/212623945729" target="_blank" class="bg-green-600 text-white px-4 py-2 rounded-full hover:bg-green-700 transition flex items-center gap-2 text-sm font-extrabold whitespace-nowrap shrink-0 shadow-sm" onclick="trackEvent('click_whatsapp_nav')">
+                        <i class="fab fa-whatsapp text-base"></i> <span data-i18n="nav.whatsapp">WhatsApp</span>
+                    </a>
+                </div>
+                
+                <!-- Mobile & Tablet Controls -->
+                <div class="flex items-center gap-2 sm:gap-3 xl:hidden shrink-0">
+                    <a href="https://www.tiktok.com/@sahab_voyages?_r=1&_t=ZS-9BDPAlY5mTe" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-black text-white flex items-center justify-center shadow" title="TikTok" aria-label="TikTok" onclick="trackEvent('click_tiktok_nav')">
+                        <i class="fab fa-tiktok text-sm"></i>
+                    </a>
+                    <a href="https://wa.me/212623945729" target="_blank" class="w-9 h-9 rounded-full bg-green-600 text-white flex items-center justify-center shadow" title="WhatsApp" aria-label="WhatsApp" onclick="trackEvent('click_whatsapp_nav')">
+                        <i class="fab fa-whatsapp text-base"></i>
+                    </a>
+                    <button type="button" class="lang-switcher text-xs sm:text-sm py-1.5 px-3" onclick="toggleLanguage()" aria-label="Changer de langue">
+                        <i class="fas fa-globe"></i>
+                        <span id="currentLangMobile">FR</span>
+                    </button>
+                    <button type="button" id="mobileMenuBtn" class="w-10 h-10 flex items-center justify-center text-2xl text-blue-950 rounded-xl hover:bg-slate-100 transition" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
             </div>
             
-            <!-- Mobile Menu Button -->
-            <div class="flex items-center gap-3 md:hidden">
-                <a href="https://www.tiktok.com/@sahab_voyages?_r=1&_t=ZS-9BDPAlY5mTe" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-black text-white flex items-center justify-center shadow" title="TikTok" aria-label="TikTok" onclick="trackEvent('click_tiktok_nav')">
-                    <i class="fab fa-tiktok text-base"></i>
-                </a>
-                <button class="lang-switcher text-sm" onclick="toggleLanguage()">
-                    <i class="fas fa-globe"></i>
-                    <span id="currentLangMobile">FR</span>
-                </button>
-                <button class="text-3xl" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+            <!-- Mobile / Tablet Drawer Menu -->
+            <div id="mobileMenu" class="hidden bg-white border-t border-slate-200 px-4 py-5 shadow-xl xl:hidden">
+                <div class="max-w-4xl mx-auto flex flex-col gap-1.5">
+                    <a href="#home" onclick="navigateToSection(event, 'home')" class="mobile-nav-link font-bold text-base sm:text-lg py-2.5 px-3 rounded-xl hover:bg-blue-50 hover:text-blue-700 flex items-center gap-3 transition" data-nav="home">
+                        <i class="fas fa-home text-blue-600 w-6 text-center"></i> <span data-i18n="nav.home">Accueil</span>
+                    </a>
+                    <a href="#about" onclick="navigateToSection(event, 'about')" class="mobile-nav-link font-bold text-base sm:text-lg py-2.5 px-3 rounded-xl hover:bg-blue-50 hover:text-blue-700 flex items-center gap-3 transition" data-nav="about">
+                        <i class="fas fa-info-circle text-blue-600 w-6 text-center"></i> <span data-i18n="nav.about">À Propos</span>
+                    </a>
+                    <a href="#offers" onclick="navigateToSection(event, 'offers')" class="mobile-nav-link font-bold text-base sm:text-lg py-2.5 px-3 rounded-xl hover:bg-blue-50 hover:text-blue-700 flex items-center gap-3 transition" data-nav="offers">
+                        <i class="fas fa-suitcase text-blue-600 w-6 text-center"></i> <span data-i18n="nav.offers">Nos Offres</span>
+                    </a>
+                    <a href="#guide" onclick="navigateToSection(event, 'guide')" class="mobile-nav-link font-bold text-base sm:text-lg py-2.5 px-3 rounded-xl hover:bg-blue-50 hover:text-blue-700 flex items-center gap-3 transition" data-nav="guide">
+                        <i class="fas fa-clipboard-check text-blue-600 w-6 text-center"></i> <span data-i18n="nav.guide">Guide & Valise</span>
+                    </a>
+                    <a href="#faq" onclick="navigateToSection(event, 'faq')" class="mobile-nav-link font-bold text-base sm:text-lg py-2.5 px-3 rounded-xl hover:bg-blue-50 hover:text-blue-700 flex items-center gap-3 transition" data-nav="faq">
+                        <i class="fas fa-question-circle text-blue-600 w-6 text-center"></i> <span data-i18n="nav.faq">FAQ</span>
+                    </a>
+                    <a href="#blog" onclick="navigateToSection(event, 'blog')" class="mobile-nav-link font-bold text-base sm:text-lg py-2.5 px-3 rounded-xl hover:bg-blue-50 hover:text-blue-700 flex items-center gap-3 transition" data-nav="blog">
+                        <i class="fas fa-blog text-blue-600 w-6 text-center"></i> <span data-i18n="nav.blog">Blog</span>
+                    </a>
+                    <a href="#vlogs" onclick="navigateToSection(event, 'vlogs')" class="mobile-nav-link font-bold text-base sm:text-lg py-2.5 px-3 rounded-xl hover:bg-blue-50 hover:text-blue-700 flex items-center gap-3 transition" data-nav="vlogs">
+                        <i class="fas fa-video text-blue-600 w-6 text-center"></i> <span data-i18n="nav.vlogs">Vlogs</span>
+                    </a>
+                    <a href="#contact" onclick="navigateToSection(event, 'contact')" class="mobile-nav-link font-bold text-base sm:text-lg py-2.5 px-3 rounded-xl hover:bg-blue-50 hover:text-blue-700 flex items-center gap-3 transition" data-nav="contact">
+                        <i class="fas fa-address-book text-blue-600 w-6 text-center"></i> <span data-i18n="nav.contact">Contact</span>
+                    </a>
+                    
+                    <div class="border-t border-gray-200 my-2"></div>
+                    
+                    <!-- Service Categories -->
+                    <p class="font-black text-blue-900 text-base mb-1 px-1" data-i18n="nav.services">Services</p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <a href="#offers?cat=omra" onclick="filterFromMenu('omra', event)" class="py-2.5 px-3 rounded-xl hover:bg-blue-50 transition border border-gray-100 flex items-center gap-3 no-underline">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center shrink-0">
+                                <i class="fas fa-kaaba text-white"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="font-bold text-gray-800 text-sm" data-i18n="services.omra">Omra & Hajj 2027</p>
+                                <p class="text-xs text-gray-500 truncate" data-i18n="services.omra_desc">Forfaits Omra pas chers</p>
+                            </div>
+                        </a>
+                        
+                        <a href="#offers?cat=visa" onclick="filterFromMenu('visa', event)" class="py-2.5 px-3 rounded-xl hover:bg-blue-50 transition border border-gray-100 flex items-center gap-3 no-underline">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center shrink-0">
+                                <i class="fas fa-passport text-white"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="font-bold text-gray-800 text-sm" data-i18n="services.visa">Visa Touristique</p>
+                                <p class="text-xs text-gray-500 truncate" data-i18n="services.visa_desc">Arabie, Qatar, Dubaï...</p>
+                            </div>
+                        </a>
+                        
+                        <a href="#offers?cat=voyage" onclick="filterFromMenu('voyage', event)" class="py-2.5 px-3 rounded-xl hover:bg-blue-50 transition border border-gray-100 flex items-center gap-3 no-underline">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center shrink-0">
+                                <i class="fas fa-globe-africa text-white"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="font-bold text-gray-800 text-sm" data-i18n="services.travel">Circuits & Séjours</p>
+                                <p class="text-xs text-gray-500 truncate" data-i18n="services.travel_desc">Égypte, Turquie, Asie</p>
+                            </div>
+                        </a>
+                        
+                        <a href="#offers?cat=billet" onclick="filterFromMenu('billet', event)" class="py-2.5 px-3 rounded-xl hover:bg-blue-50 transition border border-gray-100 flex items-center gap-3 no-underline">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-500 to-purple-700 flex items-center justify-center shrink-0">
+                                <i class="fas fa-plane text-white"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="font-bold text-gray-800 text-sm" data-i18n="services.tickets">Billetterie</p>
+                                <p class="text-xs text-gray-500 truncate" data-i18n="services.tickets_desc">Vols pas chers</p>
+                            </div>
+                        </a>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3">
+                        <a href="https://www.tiktok.com/@sahab_voyages?_r=1&_t=ZS-9BDPAlY5mTe" target="_blank" rel="noopener noreferrer" class="bg-black text-white text-center py-2.5 rounded-xl font-bold hover:bg-gray-900 transition flex items-center justify-center gap-2 text-sm shadow" onclick="trackEvent('click_tiktok_mobile')">
+                            <i class="fab fa-tiktok text-lg"></i> <span>TikTok @sahab_voyages</span>
+                        </a>
+                        <a href="https://wa.me/212623945729" target="_blank" class="bg-gradient-to-r from-green-500 to-green-600 text-white text-center py-2.5 rounded-xl font-bold hover:shadow-lg transition flex items-center justify-center gap-2 text-sm" onclick="trackEvent('click_whatsapp_mobile')">
+                            <i class="fab fa-whatsapp text-lg"></i> <span data-i18n="nav.whatsapp">Contact WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
             </div>
+        </nav>
+
+        <!-- URGENCY BANNER (Flush inside header, zero overlap with content) -->
+        <div class="bg-amber-400 text-slate-950 py-1.5 sm:py-2 px-3 text-center font-extrabold text-xs sm:text-sm border-t border-amber-500/30 leading-snug" data-i18n="urgency.banner">
+            ⏳ Places limitées pour l'Omra Ramadan 2027 – Réservez maintenant !
         </div>
-        
-        <!-- Mobile Menu -->
-        <div id="mobileMenu" class="hidden bg-white border-t p-6 shadow-xl">
-            <div class="flex flex-col gap-2">
-                <a href="#home" onclick="navigateToSection(event, 'home')" class="mobile-nav-link text-left font-bold text-lg py-2.5 px-3 rounded-xl hover:bg-blue-50 hover:text-blue-700 flex items-center gap-3 transition" data-nav="home">
-                    <i class="fas fa-home text-blue-600 w-6"></i> <span data-i18n="nav.home">Accueil</span>
-                </a>
-                <a href="#about" onclick="navigateToSection(event, 'about')" class="mobile-nav-link text-left font-bold text-lg py-2.5 px-3 rounded-xl hover:bg-blue-50 hover:text-blue-700 flex items-center gap-3 transition" data-nav="about">
-                    <i class="fas fa-info-circle text-blue-600 w-6"></i> <span data-i18n="nav.about">À Propos</span>
-                </a>
-                <a href="#offers" onclick="navigateToSection(event, 'offers')" class="mobile-nav-link text-left font-bold text-lg py-2.5 px-3 rounded-xl hover:bg-blue-50 hover:text-blue-700 flex items-center gap-3 transition" data-nav="offers">
-                    <i class="fas fa-suitcase text-blue-600 w-6"></i> <span data-i18n="nav.offers">Nos Offres</span>
-                </a>
-                <a href="#guide" onclick="navigateToSection(event, 'guide')" class="mobile-nav-link text-left font-bold text-lg py-2.5 px-3 rounded-xl hover:bg-blue-50 hover:text-blue-700 flex items-center gap-3 transition" data-nav="guide">
-                    <i class="fas fa-clipboard-check text-blue-600 w-6"></i> <span data-i18n="nav.guide">Guide & Valise</span>
-                </a>
-                <a href="#faq" onclick="navigateToSection(event, 'faq')" class="mobile-nav-link text-left font-bold text-lg py-2.5 px-3 rounded-xl hover:bg-blue-50 hover:text-blue-700 flex items-center gap-3 transition" data-nav="faq">
-                    <i class="fas fa-question-circle text-blue-600 w-6"></i> <span data-i18n="nav.faq">FAQ</span>
-                </a>
-                <a href="#blog" onclick="navigateToSection(event, 'blog')" class="mobile-nav-link text-left font-bold text-lg py-2.5 px-3 rounded-xl hover:bg-blue-50 hover:text-blue-700 flex items-center gap-3 transition" data-nav="blog">
-                    <i class="fas fa-blog text-blue-600 w-6"></i> <span data-i18n="nav.blog">Blog</span>
-                </a>
-                <a href="#vlogs" onclick="navigateToSection(event, 'vlogs')" class="mobile-nav-link text-left font-bold text-lg py-2.5 px-3 rounded-xl hover:bg-blue-50 hover:text-blue-700 flex items-center gap-3 transition" data-nav="vlogs">
-                    <i class="fas fa-video text-blue-600 w-6"></i> <span data-i18n="nav.vlogs">Vlogs</span>
-                </a>
-                <a href="#contact" onclick="navigateToSection(event, 'contact')" class="mobile-nav-link text-left font-bold text-lg py-2.5 px-3 rounded-xl hover:bg-blue-50 hover:text-blue-700 flex items-center gap-3 transition" data-nav="contact">
-                    <i class="fas fa-address-book text-blue-600 w-6"></i> <span data-i18n="nav.contact">Contact</span>
-                </a>
-                
-                <div class="border-t border-gray-200 my-2"></div>
-                
-                <!-- Service Categories -->
-                <p class="font-black text-blue-900 text-lg mb-2" data-i18n="nav.services">Services</p>
-                
-                <a href="#offers?cat=omra" onclick="filterFromMenu('omra', event)" class="text-left py-3 px-4 rounded-xl hover:bg-blue-50 transition border border-gray-100 flex items-center gap-3 no-underline">
-                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center">
-                        <i class="fas fa-kaaba text-white"></i>
-                    </div>
-                    <div>
-                        <p class="font-bold text-gray-800" data-i18n="services.omra">Omra & Hajj 2027</p>
-                        <p class="text-sm text-gray-500" data-i18n="services.omra_desc">Forfaits Omra pas chers</p>
-                    </div>
-                </a>
-                
-                <a href="#offers?cat=visa" onclick="filterFromMenu('visa', event)" class="text-left py-3 px-4 rounded-xl hover:bg-blue-50 transition border border-gray-100 flex items-center gap-3 no-underline">
-                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center">
-                        <i class="fas fa-passport text-white"></i>
-                    </div>
-                    <div>
-                        <p class="font-bold text-gray-800" data-i18n="services.visa">Visa Touristique</p>
-                        <p class="text-sm text-gray-500" data-i18n="services.visa_desc">Arabie, Qatar, Dubaï...</p>
-                    </div>
-                </a>
-                
-                <a href="#offers?cat=voyage" onclick="filterFromMenu('voyage', event)" class="text-left py-3 px-4 rounded-xl hover:bg-blue-50 transition border border-gray-100 flex items-center gap-3 no-underline">
-                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center">
-                        <i class="fas fa-globe-africa text-white"></i>
-                    </div>
-                    <div>
-                        <p class="font-bold text-gray-800" data-i18n="services.travel">Circuits & Séjours</p>
-                        <p class="text-sm text-gray-500" data-i18n="services.travel_desc">Égypte, Turquie, Asie</p>
-                    </div>
-                </a>
-                
-                <a href="#offers?cat=billet" onclick="filterFromMenu('billet', event)" class="text-left py-3 px-4 rounded-xl hover:bg-blue-50 transition border border-gray-100 flex items-center gap-3 no-underline">
-                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-500 to-purple-700 flex items-center justify-center">
-                        <i class="fas fa-plane text-white"></i>
-                    </div>
-                    <div>
-                        <p class="font-bold text-gray-800" data-i18n="services.tickets">Billetterie</p>
-                        <p class="text-sm text-gray-500" data-i18n="services.tickets_desc">Vols pas chers</p>
-                    </div>
-                </a>
-                
-                <a href="https://www.tiktok.com/@sahab_voyages?_r=1&_t=ZS-9BDPAlY5mTe" target="_blank" rel="noopener noreferrer" class="mt-4 bg-black text-white text-center py-3 rounded-lg font-bold hover:bg-gray-900 transition flex items-center justify-center gap-2 shadow" onclick="trackEvent('click_tiktok_mobile')">
-                    <i class="fab fa-tiktok text-xl"></i> <span>TikTok @sahab_voyages</span>
-                </a>
-                
-                <a href="https://wa.me/212623945729" target="_blank" class="mt-2 bg-gradient-to-r from-green-500 to-green-600 text-white text-center py-3 rounded-lg font-bold hover:shadow-lg transition flex items-center justify-center gap-2" onclick="trackEvent('click_whatsapp_mobile')">
-                    <i class="fab fa-whatsapp text-xl"></i> <span data-i18n="nav.whatsapp">Contact WhatsApp</span>
-                </a>
-            </div>
-        </div>
-    </nav>
+
+        <!-- Scroll progress bar attached cleanly to bottom of header -->
+        <div id="scroll-progress"></div>
+    </header>
 
     <!-- ========== MAIN CONTENT ========== -->
-    <main class="pt-32">
+    <main id="mainContent">
         
         <!-- ========== HOME SECTION ========== -->
         <section id="home" class="page-section active-section">
             <!-- Hero -->
             <div class="hero-section">
                 <div class="hero-overlay"></div>
-                <!-- IMPROVEMENT: Badge de confiance -->
                 <div class="trust-badge">
-                    <i class="fas fa-shield-alt"></i> Agence de Confiance – +10 ans d'expérience
+                    <i class="fas fa-shield-alt"></i> <span data-i18n="hero.trust_badge">Agence Agréée – +10 ans d'expérience</span>
                 </div>
-                <div class="relative z-10 text-center px-4">
-                    <h1 class="text-4xl md:text-8xl font-black text-white drop-shadow-2xl mb-4" data-i18n="hero.title">Omra 2027 & Hajj 2027 au départ du Maroc – Prix Omra et Voyages tout compris</h1>
-                    <p class="text-sm md:text-xl text-white font-semibold mb-8" data-i18n="hero.subtitle">Agence de confiance pour Omra 2027, Hajj 2027, visa touristique, circuits et séjours.Découvrez nos forfaits Omra tout compris, billets d’avion et hôtels au départ du Maroc.</p>
-                    <a href="#offers" onclick="navigateToSection(event, 'offers'); trackEvent('cta_hero_discover')" class="inline-block bg-white text-blue-900 px-12 py-5 rounded-2xl font-black text-xl hover:scale-105 transition shadow-2xl no-underline" data-i18n="hero.button">Découvrir nos offres</a>
+                <div class="relative z-10 text-center px-2 sm:px-4 w-full max-w-5xl mx-auto">
+                    <h1 class="font-black text-white drop-shadow-2xl mb-4" data-i18n="hero.title">Omra 2027 & Hajj 2027 au départ du Maroc – Prix Omra et Voyages tout compris</h1>
+                    <p class="hero-subtitle-text text-white/95 font-semibold mb-7" data-i18n="hero.subtitle">Agence de confiance pour Omra 2027, Hajj 2027, visa touristique, circuits et séjours. Découvrez nos forfaits Omra tout compris, billets d’avion et hôtels au départ du Maroc.</p>
+                    <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+                        <a href="#offers" onclick="navigateToSection(event, 'offers'); trackEvent('cta_hero_discover')" class="hero-cta-btn inline-flex items-center gap-2.5 bg-white text-blue-900 rounded-2xl font-black hover:scale-105 transition shadow-2xl no-underline" data-i18n="hero.button">Découvrir nos offres</a>
+                        <a href="#offers" onclick="navigateToSection(event, 'offers'); setTimeout(() => document.getElementById('omraEstimator')?.scrollIntoView({behavior:'smooth'}), 120); trackEvent('cta_hero_estimator')" class="hero-cta-btn inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-2xl font-black transition shadow-xl no-underline">
+                            <i class="fas fa-calculator"></i> <span data-i18n="hero.cta_simulator">Simuler mon devis</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trust Stats & 4 Service Pillars Strip -->
+            <div class="bg-blue-950 text-white py-6 px-4 sm:px-6 border-b border-blue-900">
+                <div class="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 text-center">
+                    <div class="p-2">
+                        <div class="text-xl sm:text-2xl lg:text-3xl font-black text-amber-400">+10 <span data-i18n="stats.years_unit">ans</span></div>
+                        <div class="text-xs sm:text-sm text-blue-100 font-semibold mt-0.5" data-i18n="stats.exp_label">D'expérience depuis 2015</div>
+                    </div>
+                    <div class="p-2">
+                        <div class="text-xl sm:text-2xl lg:text-3xl font-black text-amber-400">4.9 ★</div>
+                        <div class="text-xs sm:text-sm text-blue-100 font-semibold mt-0.5" data-i18n="stats.rating_label">Note Google (+127 avis)</div>
+                    </div>
+                    <div class="p-2">
+                        <div class="text-xl sm:text-2xl lg:text-3xl font-black text-amber-400">2</div>
+                        <div class="text-xs sm:text-sm text-blue-100 font-semibold mt-0.5" data-i18n="stats.branches_label">Agences à Casablanca</div>
+                    </div>
+                    <div class="p-2">
+                        <div class="text-xl sm:text-2xl lg:text-3xl font-black text-amber-400">100%</div>
+                        <div class="text-xs sm:text-sm text-blue-100 font-semibold mt-0.5" data-i18n="stats.flights_label">Vols directs & encadrement</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Service Pillars Grid -->
+            <div class="py-12 md:py-16 bg-slate-50 px-4 sm:px-6 border-b border-slate-200/70">
+                <div class="max-w-7xl mx-auto">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+                        <a href="#offers?cat=omra" onclick="filterFromMenu('omra', event)" class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm hover:shadow-xl border border-slate-200/80 transition flex flex-col items-center text-center group no-underline">
+                            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl sm:text-2xl mb-3 group-hover:scale-110 transition">
+                                <i class="fas fa-kaaba"></i>
+                            </div>
+                            <h3 class="font-black text-blue-950 text-sm sm:text-lg mb-1" data-i18n="services.omra">Omra & Hajj 2027</h3>
+                            <p class="text-xs sm:text-sm text-gray-500 font-medium" data-i18n="services.omra_desc">Forfaits Omra pas chers</p>
+                        </a>
+
+                        <a href="#offers?cat=visa" onclick="filterFromMenu('visa', event)" class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm hover:shadow-xl border border-slate-200/80 transition flex flex-col items-center text-center group no-underline">
+                            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl sm:text-2xl mb-3 group-hover:scale-110 transition">
+                                <i class="fas fa-passport"></i>
+                            </div>
+                            <h3 class="font-black text-blue-950 text-sm sm:text-lg mb-1" data-i18n="services.visa">Visa Touristique</h3>
+                            <p class="text-xs sm:text-sm text-gray-500 font-medium" data-i18n="services.visa_desc">Arabie, Qatar, Dubaï...</p>
+                        </a>
+
+                        <a href="#offers?cat=voyage" onclick="filterFromMenu('voyage', event)" class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm hover:shadow-xl border border-slate-200/80 transition flex flex-col items-center text-center group no-underline">
+                            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl sm:text-2xl mb-3 group-hover:scale-110 transition">
+                                <i class="fas fa-globe-africa"></i>
+                            </div>
+                            <h3 class="font-black text-blue-950 text-sm sm:text-lg mb-1" data-i18n="services.travel">Circuits & Séjours</h3>
+                            <p class="text-xs sm:text-sm text-gray-500 font-medium" data-i18n="services.travel_desc">Égypte, Turquie, Asie</p>
+                        </a>
+
+                        <a href="#offers?cat=billet" onclick="filterFromMenu('billet', event)" class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm hover:shadow-xl border border-slate-200/80 transition flex flex-col items-center text-center group no-underline">
+                            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center text-xl sm:text-2xl mb-3 group-hover:scale-110 transition">
+                                <i class="fas fa-plane"></i>
+                            </div>
+                            <h3 class="font-black text-blue-950 text-sm sm:text-lg mb-1" data-i18n="services.tickets">Billetterie</h3>
+                            <p class="text-xs sm:text-sm text-gray-500 font-medium" data-i18n="services.tickets_desc">Vols pas chers</p>
+                        </a>
+                    </div>
                 </div>
             </div>
 
             <!-- Gallery Section -->
-            <div class="py-24 bg-gradient-to-b from-white to-slate-100 px-6">
+            <div class="py-14 md:py-20 bg-gradient-to-b from-white to-slate-100 px-4 sm:px-6">
                 <div class="max-w-7xl mx-auto text-center">
-                    <h2 class="text-4xl md:text-6xl font-black mb-4 text-blue-900" data-i18n="gallery.title">Immortalisez vos moments spirituels avec Sahab Voyages</h2>
-                    <p class="text-xl md:text-2xl text-gray-600 font-medium mb-16" data-i18n="gallery.subtitle">Derrière chaque image, une histoire de confiance et de spiritualité</p>
+                    <h2 class="text-2xl sm:text-4xl lg:text-5xl font-black mb-3 text-blue-900 leading-tight" data-i18n="gallery.title">Immortalisez vos moments spirituels avec Sahab Voyages</h2>
+                    <p class="text-sm sm:text-lg md:text-xl text-gray-600 font-medium mb-10 md:mb-14 max-w-3xl mx-auto" data-i18n="gallery.subtitle">Derrière chaque image, une histoire de confiance et de spiritualité</p>
                     
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14 px-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-10">
                         <div class="client-photo-card"><img src="https://res.cloudinary.com/dkusr0hu1/image/upload/v1766771737/PHOTO-2_drs1nb.jpg" alt="Clients Sahab Voyages en Omra" loading="lazy" width="600" height="400" decoding="async"></div>
                         <div class="client-photo-card"><img src="https://res.cloudinary.com/dkusr0hu1/image/upload/v1766771737/PHOTO-1_bioqpk.jpg" alt="Moments de spiritualité à La Mecque" loading="lazy" width="600" height="400" decoding="async"></div>
                         <div class="client-photo-card"><img src="https://res.cloudinary.com/dkusr0hu1/image/upload/v1766771737/LOGO-4_sdekyk.jpg" alt="Groupe de voyageurs Sahab" loading="lazy" width="600" height="400" decoding="async"></div>
@@ -1256,28 +1389,34 @@
                     </div>
                     
                     <!-- Avis Clients -->
-                    <div class="mt-24 max-w-5xl mx-auto">
-                        <h3 class="text-3xl font-black mb-12 text-blue-900" data-i18n="reviews.title">Ils nous ont fait confiance : leurs avis</h3>
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
-                            <div class="bg-white p-8 rounded-3xl shadow-lg border-t-4 border-blue-600">
-                                <div class="text-amber-500 mb-4 text-xl"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                                <p class="text-gray-700 mb-4 font-bold" data-i18n="reviews.review1">"Meilleure agence de voyage et meilleur accueil. Qu'Allah vous facilite."</p>
-                                <h5 class="font-black text-blue-900 text-lg">- Issam El Bidaoui</h5>
+                    <div class="mt-16 md:mt-20 max-w-5xl mx-auto">
+                        <h3 class="text-xl sm:text-3xl font-black mb-8 md:mb-10 text-blue-900" data-i18n="reviews.title">Ils nous ont fait confiance : leurs avis</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-7 text-start">
+                            <div class="bg-white p-6 md:p-7 rounded-3xl shadow-md border-t-4 border-blue-600 flex flex-col justify-between">
+                                <div>
+                                    <div class="text-amber-500 mb-3 text-base sm:text-lg"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                    <p class="text-gray-700 mb-4 text-sm sm:text-base font-bold leading-relaxed" data-i18n="reviews.review1">"Meilleure agence de voyage et meilleur accueil. Qu'Allah vous facilite."</p>
+                                </div>
+                                <h5 class="font-black text-blue-900 text-base sm:text-lg">- Issam El Bidaoui</h5>
                             </div>
-                            <div class="bg-white p-8 rounded-3xl shadow-lg border-t-4 border-blue-600">
-                                <div class="text-amber-500 mb-4 text-xl"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                                <p class="text-gray-700 mb-4 font-bold" data-i18n="reviews.review2">"Une agence avec beaucoup de crédibilité. Un grand merci à M. Issam."</p>
-                                <h5 class="font-black text-blue-900 text-lg">- Mohammed Tighzoui</h5>
+                            <div class="bg-white p-6 md:p-7 rounded-3xl shadow-md border-t-4 border-blue-600 flex flex-col justify-between">
+                                <div>
+                                    <div class="text-amber-500 mb-3 text-base sm:text-lg"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                    <p class="text-gray-700 mb-4 text-sm sm:text-base font-bold leading-relaxed" data-i18n="reviews.review2">"Une agence avec beaucoup de crédibilité. Un grand merci à M. Issam."</p>
+                                </div>
+                                <h5 class="font-black text-blue-900 text-base sm:text-lg">- Mohammed Tighzoui</h5>
                             </div>
-                            <div class="bg-white p-8 rounded-3xl shadow-lg border-t-4 border-blue-600">
-                                <div class="text-amber-500 mb-4 text-xl"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                                <p class="text-gray-700 mb-4 font-bold" data-i18n="reviews.review3">"Service merveilleux et comportement raffiné, merci beaucoup 👌❤️"</p>
-                                <h5 class="font-black text-blue-900 text-lg">- Nassima Aitbrahim</h5>
+                            <div class="bg-white p-6 md:p-7 rounded-3xl shadow-md border-t-4 border-blue-600 flex flex-col justify-between">
+                                <div>
+                                    <div class="text-amber-500 mb-3 text-base sm:text-lg"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                    <p class="text-gray-700 mb-4 text-sm sm:text-base font-bold leading-relaxed" data-i18n="reviews.review3">"Service merveilleux et comportement raffiné, merci beaucoup 👌❤️"</p>
+                                </div>
+                                <h5 class="font-black text-blue-900 text-base sm:text-lg">- Nassima Aitbrahim</h5>
                             </div>
                         </div>
-                        <div class="mt-12 text-center">
-                            <a href="https://maps.app.goo.gl/4BKodKyjzRmVhQVT8" target="_blank" class="inline-block bg-blue-900 text-white px-8 py-3 rounded-full font-bold hover:bg-blue-800 transition" data-i18n="reviews.button" onclick="trackEvent('google_maps_review')">
-                                En savoir plus sur Google Maps <i class="fas fa-external-link-alt ml-2"></i>
+                        <div class="mt-10 text-center">
+                            <a href="https://maps.app.goo.gl/4BKodKyjzRmVhQVT8" target="_blank" class="inline-flex items-center gap-2 bg-blue-900 text-white px-7 py-3 rounded-full text-sm sm:text-base font-bold hover:bg-blue-800 transition shadow-md" onclick="trackEvent('google_maps_review')">
+                                <span data-i18n="reviews.button">En savoir plus sur Google Maps</span> <i class="fas fa-external-link-alt"></i>
                             </a>
                         </div>
                     </div>
@@ -1286,31 +1425,31 @@
         </section>
 
         <!-- ========== ABOUT SECTION ========== -->
-        <section id="about" class="page-section py-20 px-6 bg-white">
+        <section id="about" class="page-section py-14 md:py-20 px-4 sm:px-6 bg-white">
             <div class="max-w-5xl mx-auto">
-                <div class="text-center mb-12">
-                    <h2 class="text-4xl md:text-6xl font-black text-blue-900 mb-6" data-i18n="about.title">Sahab Voyages : Votre partenaire de voyage au Maroc</h2>
-                    <div class="w-32 h-2 bg-gold mx-auto" style="background:var(--sahab-gold)"></div>
+                <div class="text-center mb-10 md:mb-12">
+                    <h2 class="text-2xl sm:text-4xl lg:text-5xl font-black text-blue-900 mb-4 leading-tight" data-i18n="about.title">Sahab Voyages : Votre partenaire de voyage au Maroc</h2>
+                    <div class="w-24 sm:w-32 h-1.5 mx-auto rounded-full" style="background:var(--sahab-gold)"></div>
                 </div>
-                <div class="bg-slate-50 p-10 rounded-[40px] shadow-sm border-l-8 border-blue-900">
-                    <div class="text-lg md:text-xl leading-relaxed text-gray-800 space-y-8 font-medium">
-                        <p data-i18n="about.p1">Sahab Voyages est une agence de voyage marocaine à <strong>Casablanca</strong>, spécialisée dans l'organisation de voyages spirituels et touristiques depuis 2015.</p>
-                        <p data-i18n="about.p2">Nous proposons des services complets : <strong>Omra & Hajj 🕋</strong>, visas touristiques pour le monde entier, billets d'avion au meilleur prix, et circuits organisés vers l'Égypte, la Turquie, l'Asie et l'Europe.</p>
+                <div class="bg-slate-50 p-6 sm:p-10 rounded-3xl md:rounded-[36px] shadow-sm border-s-8 border-blue-900">
+                    <div class="text-base sm:text-lg md:text-xl leading-relaxed text-gray-800 space-y-5 sm:space-y-6 font-medium">
+                        <p data-i18n="about.p1">Sahab Voyages est une agence de voyage marocaine basée à Casablanca, spécialisée dans l'organisation de voyages spirituels et touristiques depuis 2015.</p>
+                        <p data-i18n="about.p2">Nous proposons des services complets : Omra & Hajj 🕋, visas touristiques pour le monde entier, billets d'avion au meilleur prix, et circuits organisés vers l'Égypte, la Turquie, l'Asie et l'Europe.</p>
                         <p data-i18n="about.p3">Notre engagement : transparence, professionnalisme et accompagnement personnalisé à chaque étape de votre voyage.</p>
-                        <p class="text-2xl font-black text-blue-900 text-center pt-6" data-i18n="about.p4">Voyagez l'esprit tranquille avec Sahab Voyages</p>
+                        <p class="text-lg sm:text-2xl font-black text-blue-900 text-center pt-4" data-i18n="about.p4">Voyagez l'esprit tranquille avec Sahab Voyages</p>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- ========== OFFERS SECTION ========== -->
-        <section id="offers" class="page-section py-20 px-4 bg-slate-50">
+        <section id="offers" class="page-section py-12 md:py-16 px-4 sm:px-6 bg-slate-50">
             <div class="max-w-7xl mx-auto">
-                <div class="text-center mb-16">
-                    <h2 class="text-5xl font-black mb-10" data-i18n="offers.title">Nos offres de voyage et services sur mesure</h2>
+                <div class="text-center mb-10 md:mb-14">
+                    <h2 class="text-2xl sm:text-4xl lg:text-5xl font-black text-blue-950 mb-6 md:mb-8 leading-tight" data-i18n="offers.title">Nos offres de voyage et services sur mesure</h2>
                     
                     <!-- Filter Tabs -->
-                    <div class="tabs-container mb-6">
+                    <div class="tabs-container mb-5">
                         <button onclick="filterOffers('all')" id="tab-all" class="section-tab active-tab" data-i18n="offers.all">Tout</button>
                         <button onclick="filterOffers('omra')" id="tab-omra" class="section-tab bg-white shadow" data-i18n="services.omra">Omra & Hajj 2027</button>
                         <button onclick="filterOffers('visa')" id="tab-visa" class="section-tab bg-white shadow" data-i18n="services.visa">Visa Touristique</button>
@@ -1318,16 +1457,22 @@
                         <button onclick="filterOffers('billet')" id="tab-billet" class="section-tab bg-white shadow" data-i18n="offers.tickets_hotels">Billets & Hôtels</button>
                     </div>
 
-                    <!-- Instant Search Bar for Offers -->
-                    <div class="max-w-md mx-auto mb-12 px-4">
+                    <!-- Instant Search Bar for Offers + Count -->
+                    <div class="max-w-lg mx-auto mb-10 px-2">
                         <div class="relative flex items-center">
-                            <i class="fas fa-search absolute left-4 text-gray-400 pointer-events-none"></i>
-                            <input type="text" id="offerSearchInput" oninput="searchOffers(this.value)" placeholder="Rechercher une offre (ex: Ramadan, Visa, Dubaï...)" class="w-full pl-11 pr-4 py-3 rounded-full border border-gray-200 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent text-sm text-gray-800 bg-white" aria-label="Rechercher une offre de voyage">
+                            <i class="fas fa-search absolute start-4 text-gray-400 pointer-events-none"></i>
+                            <input type="text" id="offerSearchInput" oninput="searchOffers(this.value)" placeholder="Rechercher une offre (ex: Ramadan, Visa, Dubaï...)" class="w-full ps-11 pe-10 py-3 rounded-full border border-gray-200 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent text-sm text-gray-800 bg-white" aria-label="Rechercher une offre de voyage">
+                            <button type="button" id="clearOfferSearchBtn" onclick="clearOfferSearch()" class="hidden absolute end-3 w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-gray-600 flex items-center justify-center text-xs transition" aria-label="Effacer la recherche">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="mt-2.5 text-xs font-bold text-gray-500">
+                            <span id="offersCountText">29 offres disponibles</span>
                         </div>
                     </div>
 
                     <!-- Interactive Pilgrimage Cost Estimator (Simulateur de Devis Omra) -->
-                    <div class="estimator-box p-6 md:p-10 mb-16 text-left" id="omraEstimator">
+                    <div class="estimator-box p-5 sm:p-8 md:p-10 mb-12 text-start" id="omraEstimator">
                         <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 pb-6 border-b border-blue-100 gap-4">
                             <div>
                                 <span class="bg-blue-100 text-blue-800 text-xs font-black uppercase px-3 py-1 rounded-full inline-block mb-2" data-i18n="estimator.badge">Simulateur Interactif</span>
@@ -1395,45 +1540,48 @@
                         </div>
 
                         <!-- Résultat de l'estimation -->
-                        <div class="estimator-result-card p-6 md:p-8 flex flex-col lg:flex-row items-center justify-between gap-6">
-                            <div class="space-y-2 text-center lg:text-left">
-                                <div class="flex items-center justify-center lg:justify-start gap-3">
+                        <div class="estimator-result-card p-5 sm:p-6 md:p-8 flex flex-col lg:flex-row items-center justify-between gap-6">
+                            <div class="space-y-2 text-center lg:text-start w-full lg:w-auto">
+                                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 sm:gap-3">
                                     <span class="text-xs font-bold text-amber-300 uppercase tracking-widest" data-i18n="estimator.est_price_title">التقدير التقريبي للباقة</span>
-                                    <span class="bg-blue-800/80 text-xs px-2.5 py-0.5 rounded-full text-blue-200" id="estDetailsSummary">فردين - اقتصادي</span>
+                                    <span class="bg-blue-800/80 text-xs px-2.5 py-0.5 rounded-full text-blue-100 font-bold" id="estDetailsSummary">فردين - اقتصادي</span>
                                 </div>
-                                <div class="flex items-baseline justify-center lg:justify-start gap-2">
-                                    <span class="text-3xl md:text-5xl font-black text-amber-400" id="estPriceDisplay">17,500</span>
-                                    <span class="text-lg font-bold text-white/90" data-i18n="estimator.mad_per_person">درهم مغربي / للفرد</span>
+                                <div class="flex flex-wrap items-baseline justify-center lg:justify-start gap-x-3 gap-y-1">
+                                    <div class="flex items-baseline gap-2">
+                                        <span class="text-3xl sm:text-4xl md:text-5xl font-black text-amber-400" id="estPriceDisplay">17,500</span>
+                                        <span class="text-sm sm:text-lg font-bold text-white/90" data-i18n="estimator.mad_per_person">درهم مغربي / للفرد</span>
+                                    </div>
+                                    <span class="text-xs sm:text-sm font-bold text-emerald-300 bg-emerald-950/50 border border-emerald-400/30 px-3 py-1 rounded-full" id="estTotalPriceDisplay">Total : 35 000 MAD</span>
                                 </div>
-                                <p class="text-xs md:text-sm text-blue-100 flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-1">
-                                    <span><i class="fas fa-plane mr-1 text-amber-400"></i> <span data-i18n="estimator.inc_flight">تذكرة طيران</span></span> • 
-                                    <span><i class="fas fa-passport mr-1 text-amber-400"></i> <span data-i18n="estimator.inc_visa">تأشيرة وتأمين</span></span> • 
-                                    <span><i class="fas fa-hotel mr-1 text-amber-400"></i> <span data-i18n="estimator.inc_hotel">فندق مكة والمدينة</span></span> • 
-                                    <span><i class="fas fa-bus mr-1 text-amber-400"></i> <span data-i18n="estimator.inc_transfers">تنقلات وتأطير</span></span>
+                                <p class="text-xs md:text-sm text-blue-100 flex flex-wrap items-center justify-center lg:justify-start gap-x-2 gap-y-1 pt-1">
+                                    <span><i class="fas fa-plane me-1 text-amber-400"></i> <span data-i18n="estimator.inc_flight">تذكرة طيران</span></span> • 
+                                    <span><i class="fas fa-passport me-1 text-amber-400"></i> <span data-i18n="estimator.inc_visa">تأشيرة وتأمين</span></span> • 
+                                    <span><i class="fas fa-hotel me-1 text-amber-400"></i> <span data-i18n="estimator.inc_hotel">فندق مكة والمدينة</span></span> • 
+                                    <span><i class="fas fa-bus me-1 text-amber-400"></i> <span data-i18n="estimator.inc_transfers">تنقلات وتأطير</span></span>
                                 </p>
                             </div>
-                            <div class="w-full lg:w-auto flex flex-col sm:flex-row gap-3">
-                                <button onclick="sendEstimateViaWhatsApp()" class="bg-green-500 hover:bg-green-600 text-white font-extrabold px-8 py-4 rounded-xl shadow-lg transition flex items-center justify-center gap-3 text-base w-full sm:w-auto">
+                            <div class="w-full lg:w-auto flex flex-col sm:flex-row gap-3 shrink-0">
+                                <button type="button" onclick="sendEstimateViaWhatsApp()" class="bg-green-500 hover:bg-green-600 text-white font-extrabold px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl shadow-lg transition flex items-center justify-center gap-3 text-sm sm:text-base w-full lg:w-auto cursor-pointer">
                                     <i class="fab fa-whatsapp text-2xl"></i> <span data-i18n="estimator.cta_wa">تأكيد الحجز والاستفسار عبر واتساب</span>
                                 </button>
                             </div>
                         </div>
 
                         <!-- Exclusive Promo Tag inside Estimator -->
-                        <div class="mt-4 pt-3 border-t border-blue-800/40 flex flex-wrap items-center justify-between gap-3 text-xs text-blue-100">
+                        <div class="mt-4 pt-3 border-t border-blue-200/70 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-blue-950 font-semibold">
                             <div class="flex items-center gap-2">
-                                <span class="bg-amber-400 text-slate-900 font-black px-2 py-0.5 rounded text-[11px] shadow-sm uppercase tracking-wider">🎁 -6% PROMO</span>
+                                <span class="bg-amber-400 text-slate-950 font-black px-2.5 py-0.5 rounded text-[11px] shadow-sm uppercase tracking-wider shrink-0">🎁 -6% PROMO</span>
                                 <span data-i18n="estimator.promo_notice">Profitez de -6% sur votre premier devis Omra ou voyage (chambre complète).</span>
                             </div>
-                            <a href="https://wa.me/212623945729?text=Bonjour%2C%20je%20souhaite%20b%C3%A9n%C3%A9ficier%20de%20la%20r%C3%A9duction%20exclusive%20de%20-6%25%20sur%20mon%20premier%20devis%20(chambre%20compl%C3%A8te)" target="_blank" class="text-amber-300 hover:text-white font-bold underline transition flex items-center gap-1.5" onclick="trackEvent('estimator_promo_click')">
-                                <i class="fab fa-whatsapp"></i> <span data-i18n="estimator.promo_claim">Activer -6% sur WhatsApp</span>
+                            <a href="https://wa.me/212623945729?text=Bonjour%2C%20je%20souhaite%20b%C3%A9n%C3%A9ficier%20de%20la%20r%C3%A9duction%20exclusive%20de%20-6%25%20sur%20mon%20premier%20devis%20(chambre%20compl%C3%A8te)" target="_blank" class="text-green-700 hover:text-green-900 font-extrabold underline transition flex items-center gap-1.5" onclick="trackEvent('estimator_promo_click')">
+                                <i class="fab fa-whatsapp text-base"></i> <span data-i18n="estimator.promo_claim">Activer -6% sur WhatsApp</span>
                             </a>
                         </div>
                     </div>
                 </div>
 
                 <!-- Offers Grid -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10" id="offersGrid">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-9" id="offersGrid">
                     
                     <!-- OMRA CARDS -->
                     <!-- 1. Omra Septembre & Octobre 2026 -->
@@ -1975,15 +2123,27 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Empty Search State for Offers -->
+                <div id="offersEmptyState" class="hidden max-w-lg mx-auto my-12 bg-white rounded-3xl p-8 text-center shadow-md border border-slate-200">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center text-2xl">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3 class="text-xl font-black text-blue-950 mb-2" data-i18n="offers.empty_title">Aucune offre trouvée</h3>
+                    <p class="text-sm text-gray-600 mb-6" data-i18n="offers.empty_desc">Essayez un autre mot-clé ou réinitialisez le filtre pour voir toutes nos offres.</p>
+                    <button type="button" onclick="clearOfferSearch(); filterOffers('all');" class="px-6 py-3 rounded-full bg-blue-900 hover:bg-blue-800 text-white font-bold text-sm transition shadow cursor-pointer" data-i18n="offers.empty_reset">
+                        Afficher toutes les offres
+                    </button>
+                </div>
             </div>
         </section>
 
         <!-- ========== DEDICATED OFFER DETAILS SECTION ========== -->
-        <section id="offer-details" class="page-section py-12 px-4 md:px-6 bg-slate-50 min-h-screen">
+        <section id="offer-details" class="page-section py-10 md:py-14 px-4 sm:px-6 bg-slate-50 min-h-screen">
             <div class="max-w-6xl mx-auto">
                 <!-- Navigation / Breadcrumbs -->
-                <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
-                    <nav class="flex items-center gap-2 text-sm text-gray-500 font-bold">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6 md:mb-8">
+                    <nav class="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-gray-500 font-bold" aria-label="Fil d'Ariane">
                         <a href="#home" onclick="navigateToSection(event, 'home')" class="hover:text-blue-700 transition flex items-center gap-1 cursor-pointer no-underline">
                             <i class="fas fa-home"></i> <span data-i18n="nav.home">Accueil</span>
                         </a>
@@ -1992,10 +2152,10 @@
                             <span data-i18n="nav.offers">Nos Offres</span>
                         </a>
                         <span>/</span>
-                        <span id="detailBreadcrumbTitle" class="text-blue-900 font-black truncate max-w-[200px] md:max-w-md"></span>
+                        <span id="detailBreadcrumbTitle" class="text-blue-900 font-black truncate max-w-[180px] sm:max-w-md"></span>
                     </nav>
 
-                    <a href="#offers" onclick="navigateToSection(event, 'offers')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-gray-300 bg-white hover:bg-gray-100 text-gray-700 font-extrabold text-sm transition shadow-sm cursor-pointer min-h-[44px] no-underline">
+                    <a href="#offers" onclick="navigateToSection(event, 'offers')" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl border border-gray-300 bg-white hover:bg-gray-100 text-gray-700 font-extrabold text-xs sm:text-sm transition shadow-sm cursor-pointer min-h-[44px] no-underline">
                         <i class="fas fa-arrow-left rtl:rotate-180"></i>
                         <span data-i18n="detail.back_btn">Retour à la liste des offres</span>
                     </a>
@@ -2004,11 +2164,11 @@
                 <!-- Main Card Showcase -->
                 <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-0">
-                        <!-- Left Column: Poster / Image -->
-                        <div class="lg:col-span-5 bg-gradient-to-br from-slate-100 via-slate-50 to-slate-200 p-6 md:p-8 flex flex-col items-center justify-center border-b lg:border-b-0 lg:border-r border-slate-200">
+                        <!-- Start Column: Poster / Image -->
+                        <div class="lg:col-span-5 bg-gradient-to-br from-slate-100 via-slate-50 to-slate-200 p-5 sm:p-6 md:p-8 flex flex-col items-center justify-center border-b lg:border-b-0 lg:border-e border-slate-200">
                             <div class="relative w-full max-w-md rounded-2xl overflow-hidden shadow-xl bg-white border-4 border-white">
                                 <img id="detailImg" src="" alt="Détail offre" class="w-full h-auto object-contain max-h-[520px]" loading="lazy">
-                                <div id="detailBadgeCat" class="absolute top-4 left-4 bg-blue-900/90 text-white text-xs font-black px-3.5 py-1.5 rounded-full backdrop-blur-md shadow">
+                                <div id="detailBadgeCat" class="absolute top-4 start-4 bg-blue-900/90 text-white text-xs font-black px-3.5 py-1.5 rounded-full backdrop-blur-md shadow">
                                     Omra
                                 </div>
                             </div>
@@ -2153,13 +2313,13 @@
         </section>
 
         <!-- ========== GUIDE & VALISE DU PÈLERIN SECTION ========== -->
-        <section id="guide" class="page-section py-20 px-6 bg-slate-50">
+        <section id="guide" class="page-section py-12 md:py-16 px-4 sm:px-6 bg-slate-50">
             <div class="max-w-6xl mx-auto">
                 <!-- Section Header -->
-                <div class="text-center mb-16">
+                <div class="text-center mb-10 md:mb-14">
                     <span class="bg-blue-100 text-blue-900 text-xs md:text-sm font-black uppercase px-4 py-1.5 rounded-full inline-block mb-3" data-i18n="guide.badge">Espace Pèlerin & Conseils</span>
-                    <h2 class="text-4xl md:text-6xl font-black text-blue-900 mb-6" data-i18n="guide.title">دليل مناسك العمرة وحقيبة السفر التفاعلية</h2>
-                    <p class="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto font-medium" data-i18n="guide.subtitle">
+                    <h2 class="text-2xl sm:text-4xl lg:text-5xl font-black text-blue-900 mb-4 md:mb-6 leading-tight" data-i18n="guide.title">دليل مناسك العمرة وحقيبة السفر التفاعلية</h2>
+                    <p class="text-sm sm:text-lg md:text-xl text-gray-600 max-w-3xl mx-auto font-medium" data-i18n="guide.subtitle">
                         دليل شامل لمناسك العمرة خطوة بخطوة وفق هدي النبي ﷺ، مع أداة تفاعلية لتنظيم وتجهيز حقيبة سفرك بكل سهولة قبل الإقلاع من المغرب.
                     </p>
                     <div class="w-24 h-1.5 bg-amber-400 mx-auto mt-6 rounded-full"></div>
@@ -2193,7 +2353,7 @@
                                     الاغتسال والتطيب (في البدن فقط) ولبس ملابس الإحرام (إزار ورداء للرجال، وملابس شرعية عادية للنساء). ثم عقد النية والتلبية: "لَبَّيْكَ اللَّهُمَّ عُمْرَةً".
                                 </p>
                             </div>
-                            <div class="bg-blue-50 p-3 rounded-xl text-xs text-blue-900 font-bold border-l-4 border-blue-600" data-i18n="guide.step1_dua">
+                            <div class="bg-blue-50 p-3 rounded-xl text-xs text-blue-900 font-bold border-s-4 border-blue-600" data-i18n="guide.step1_dua">
                                 "لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ..."
                             </div>
                         </div>
@@ -2210,7 +2370,7 @@
                                     دخول المسجد الحرام بالقدم اليمنى، ثم ابتداء الطواف من محاذاة الحجر الأسود جاعلاً الكعبة عن يسارك، وتكرار 7 أشواط كاملة مع الذكر والدعاء بما تيسر.
                                 </p>
                             </div>
-                            <div class="bg-blue-50 p-3 rounded-xl text-xs text-blue-900 font-bold border-l-4 border-blue-600" data-i18n="guide.step2_dua">
+                            <div class="bg-blue-50 p-3 rounded-xl text-xs text-blue-900 font-bold border-s-4 border-blue-600" data-i18n="guide.step2_dua">
                                 بين الركن اليماني والحجر الأسود: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ".
                             </div>
                         </div>
@@ -2227,7 +2387,7 @@
                                     صلاة ركعتين خفيفتين خلف مقام إبراهيم إن تيسر أو في أي مكان من الحرم (سورة الكافرون في الأولى، والإخلاص في الثانية)، ثم الشرب والتضلع من ماء زمزم المبارك.
                                 </p>
                             </div>
-                            <div class="bg-blue-50 p-3 rounded-xl text-xs text-blue-900 font-bold border-l-4 border-blue-600" data-i18n="guide.step3_dua">
+                            <div class="bg-blue-50 p-3 rounded-xl text-xs text-blue-900 font-bold border-s-4 border-blue-600" data-i18n="guide.step3_dua">
                                 الدعاء عند شرب زمزم: "اللهم إني أسألك علماً نافعاً، ورزقاً واسعاً، وشفاءً من كل داء".
                             </div>
                         </div>
@@ -2244,7 +2404,7 @@
                                     التوجه إلى الصفا وتلاوة: "إِنَّ الصَّفَا وَالْمَرْوَةَ مِن شَعَائِرِ اللَّهِ..."، ثم السعي 7 أشواط؛ الذهاب من الصفا إلى المروة شوط، والرجوع إلى الصفا شوط ثانٍ، حتى ينتهي الشوط السابع عند المروة.
                                 </p>
                             </div>
-                            <div class="bg-blue-50 p-3 rounded-xl text-xs text-blue-900 font-bold border-l-4 border-blue-600" data-i18n="guide.step4_dua">
+                            <div class="bg-blue-50 p-3 rounded-xl text-xs text-blue-900 font-bold border-s-4 border-blue-600" data-i18n="guide.step4_dua">
                                 الإكثار من التكبير والتهليل والدعاء الصادق للوالدين والأسرة وأهل المغرب عامة.
                             </div>
                         </div>
@@ -2261,7 +2421,7 @@
                                     حلق شعر الرأس كاملاً أو تقصيره من كافة جوانب الرأس للرجال (والحلق أفضل)، وتقصير قيد أُنملة من أطراف الشعر للنساء. وبذلك تتم العمرة ويحل للمعتمر كل محظورات الإحرام.
                                 </p>
                             </div>
-                            <div class="bg-green-50 p-3 rounded-xl text-xs text-green-900 font-bold border-l-4 border-green-600" data-i18n="guide.step5_dua">
+                            <div class="bg-green-50 p-3 rounded-xl text-xs text-green-900 font-bold border-s-4 border-green-600" data-i18n="guide.step5_dua">
                                 تقبل الله عمرتكم وطاعتكم وجعلها عمرة مبرورة وسعياً مشكوراً وذنباً مغفوراً.
                             </div>
                         </div>
@@ -2287,18 +2447,18 @@
 
                 <!-- SUBSECTION 2: CHECKLIST INTERACTIVE DE LA VALISE -->
                 <div id="guide-tab-checklist" class="hidden">
-                    <div class="bg-white p-6 md:p-10 rounded-3xl shadow-sm border border-gray-100">
+                    <div class="bg-white p-5 sm:p-6 md:p-10 rounded-3xl shadow-sm border border-gray-100">
                         <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 pb-6 border-b gap-4">
                             <div>
-                                <h3 class="text-2xl md:text-3xl font-black text-blue-900" data-i18n="checklist.title">قائمة حقيبة المعتمر التفاعلية (Checklist)</h3>
+                                <h3 class="text-xl sm:text-2xl md:text-3xl font-black text-blue-900" data-i18n="checklist.title">قائمة حقيبة المعتمر التفاعلية (Checklist)</h3>
                                 <p class="text-gray-600 text-sm mt-1" data-i18n="checklist.subtitle">ضع علامة (✓) على كل عنصر جهزته في حقيبتك. يتم حفظ تقدمك تلقائياً في متصفحك.</p>
                             </div>
                             <div class="flex items-center gap-4 w-full md:w-auto justify-between md:justify-end">
-                                <div class="text-right">
+                                <div class="text-start md:text-end">
                                     <span class="text-xs text-gray-500 font-bold" data-i18n="checklist.progress_label">نسبة الإنجاز:</span>
-                                    <span class="text-lg font-black text-blue-700 ml-2" id="checklistProgressText">0 / 16 (0%)</span>
+                                    <span class="text-lg font-black text-blue-700 ms-2" id="checklistProgressText">0 / 16 (0%)</span>
                                 </div>
-                                <button onclick="resetChecklist()" class="text-xs text-red-600 hover:text-red-800 font-bold border border-red-200 px-3 py-1.5 rounded-lg hover:bg-red-50 transition" data-i18n="checklist.reset">إعادة ضبط</button>
+                                <button type="button" onclick="resetChecklist()" class="text-xs text-red-600 hover:text-red-800 font-bold border border-red-200 px-3 py-1.5 rounded-lg hover:bg-red-50 transition cursor-pointer" data-i18n="checklist.reset">إعادة ضبط</button>
                             </div>
                         </div>
 
@@ -2465,42 +2625,51 @@
                 </div>
 
                 <!-- Assistance CTA -->
-                <div class="mt-14 text-center">
-                    <a href="https://wa.me/212623945729" target="_blank" class="inline-flex items-center gap-3 bg-blue-900 hover:bg-blue-950 text-white font-black px-10 py-4 rounded-full text-lg shadow-xl transition" onclick="trackEvent('guide_whatsapp_cta')">
-                        <i class="fab fa-whatsapp text-2xl text-green-400"></i> <span data-i18n="guide.cta_wa">احصل على استشارة دينية ولوجستية مجانية</span>
+                <div class="mt-10 md:mt-14 text-center">
+                    <a href="https://wa.me/212623945729" target="_blank" class="inline-flex items-center gap-3 bg-blue-900 hover:bg-blue-950 text-white font-black px-7 sm:px-10 py-3.5 sm:py-4 rounded-full text-sm sm:text-lg shadow-xl transition" onclick="trackEvent('guide_whatsapp_cta')">
+                        <i class="fab fa-whatsapp text-xl sm:text-2xl text-green-400"></i> <span data-i18n="guide.cta_wa">احصل على استشارة دينية ولوجستية مجانية</span>
                     </a>
                 </div>
             </div>
         </section>
 
         <!-- ========== FAQ SECTION (INDÉPENDANTE ET INTERACTIVE) ========== -->
-        <section id="faq" class="page-section py-20 px-6 bg-white">
+        <section id="faq" class="page-section py-12 md:py-16 px-4 sm:px-6 bg-white">
             <div class="max-w-4xl mx-auto">
                 <!-- Titre principal de la FAQ -->
-                <h2 class="text-4xl md:text-5xl font-black text-center text-blue-900 mb-4" data-i18n="faq.main_title">أسئلة وأجوبة عن العمرة والحج 2027 والتأشيرات والسفر</h2>
-                <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto" data-i18n="faq.intro">
+                <h2 class="text-2xl sm:text-4xl lg:text-5xl font-black text-center text-blue-900 mb-4 leading-tight" data-i18n="faq.main_title">أسئلة وأجوبة عن العمرة والحج 2027 والتأشيرات والسفر</h2>
+                <p class="text-center text-sm sm:text-base text-gray-600 mb-8 max-w-2xl mx-auto leading-relaxed" data-i18n="faq.intro">
                     نسعى في وكالة سفريات لتقديم خدمات متكاملة تلبي جميع احتياجات سفرك. سواء كنت تخطط لأداء مناسك العمرة أو الحج في 2027، أو تحتاج تأشيرة لزيارة أوروبا، أفريقيا، أو آسيا، أو تبحث عن رحلة سياحية متكاملة مع تذاكر الطيران والفنادق، نحن هنا لخدمتك.
                 </p>
 
                 <!-- FAQ Search Input -->
-                <div class="max-w-md mx-auto mb-12">
+                <div class="max-w-md mx-auto mb-10 md:mb-12">
                     <div class="relative flex items-center">
-                        <i class="fas fa-search absolute left-4 text-gray-400 pointer-events-none"></i>
-                        <input type="text" id="faqSearchInput" oninput="filterFaqQuestions(this.value)" placeholder="ابحث في الأسئلة الشائعة (عمرة، فيزا، حجز...)" class="w-full pl-11 pr-4 py-3 rounded-full border border-gray-200 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent text-sm text-gray-800 bg-slate-50" aria-label="Rechercher dans la FAQ">
+                        <i class="fas fa-search absolute start-4 text-gray-400 pointer-events-none"></i>
+                        <input type="text" id="faqSearchInput" oninput="filterFaqQuestions(this.value)" placeholder="ابحث في الأسئلة الشائعة (عمرة، فيزا، حجز...)" class="w-full ps-11 pe-10 py-3 rounded-full border border-gray-200 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent text-sm text-gray-800 bg-slate-50" aria-label="Rechercher dans la FAQ">
+                        <button type="button" id="clearFaqSearchBtn" onclick="clearFaqSearch()" class="hidden absolute end-3 w-7 h-7 rounded-full bg-slate-200 hover:bg-slate-300 text-gray-600 flex items-center justify-center text-xs transition" aria-label="Effacer la recherche FAQ">
+                            <i class="fas fa-times"></i>
+                        </button>
                     </div>
                 </div>
 
+                <!-- Empty FAQ state -->
+                <div id="faqEmptyState" class="hidden my-8 bg-slate-50 rounded-2xl p-6 text-center border border-slate-200">
+                    <p class="text-sm sm:text-base font-bold text-slate-700 mb-3" data-i18n="faq.empty_title">Aucune question ne correspond à votre recherche.</p>
+                    <button type="button" onclick="clearFaqSearch()" class="px-5 py-2 rounded-full bg-blue-900 text-white text-xs sm:text-sm font-bold hover:bg-blue-800 transition cursor-pointer" data-i18n="faq.empty_reset">Tout afficher</button>
+                </div>
+
                 <!-- Catégorie : Omra & Hajj 2027 -->
-                <div class="mb-12 faq-category">
-                    <h3 class="text-3xl font-black text-blue-800 mb-6 border-r-8 border-blue-600 pr-4" data-i18n="faq.cat_omra">🕋 العمرة والحج 2027: كل ما تريد معرفته</h3>
+                <div class="mb-10 faq-category">
+                    <h3 class="text-xl sm:text-2xl md:text-3xl font-black text-blue-800 mb-5 border-s-8 border-blue-600 ps-4" data-i18n="faq.cat_omra">🕋 العمرة والحج 2027: كل ما تريد معرفته</h3>
                     
                     <div class="faq-item open">
                         <div class="faq-accordion-header" onclick="toggleFaq(this)">
-                            <h4 class="text-xl font-black text-blue-800" data-i18n="faq.omra.q1">ما هي باقات العمرة المتوفرة لعام 2027، وما هي الأسعار المتوقعة؟</h4>
+                            <h4 class="text-base sm:text-lg font-black text-blue-800" data-i18n="faq.omra.q1">ما هي باقات العمرة المتوفرة لعام 2027، وما هي الأسعار المتوقعة؟</h4>
                             <i class="fas fa-chevron-down faq-accordion-chevron"></i>
                         </div>
                         <div class="faq-accordion-body">
-                            <p class="text-gray-700" data-i18n="faq.omra.a1">
+                            <p class="text-sm sm:text-base text-gray-700 leading-relaxed" data-i18n="faq.omra.a1">
                                 يسعدنا في وكالة سفريات الإعلان عن باقات العمرة المتنوعة لعام 2027، المصممة لتناسب جميع الميزانيات والاحتياجات. تختلف الأسعار حسب عدة عوامل: موسم السفر (رمضان، العطل المدرسية)، مستوى الفنادق (اقتصادي، فاخر، VIP)، مدة الإقامة، وسيلة النقل، والخدمات الإضافية. للاستفسار عن العروض والأسعار الدقيقة، يرجى التواصل معنا عبر الواتساب.
                             </p>
                         </div>
@@ -2508,11 +2677,11 @@
                     
                     <div class="faq-item">
                         <div class="faq-accordion-header" onclick="toggleFaq(this)">
-                            <h4 class="text-xl font-black text-blue-800" data-i18n="faq.omra.q2">متى يبدأ التسجيل لحج 2027، وما هي الشروط؟</h4>
+                            <h4 class="text-base sm:text-lg font-black text-blue-800" data-i18n="faq.omra.q2">متى يبدأ التسجيل لحج 2027، وما هي الشروط؟</h4>
                             <i class="fas fa-chevron-down faq-accordion-chevron"></i>
                         </div>
                         <div class="faq-accordion-body">
-                            <p class="text-gray-700" data-i18n="faq.omra.a2">
+                            <p class="text-sm sm:text-base text-gray-700 leading-relaxed" data-i18n="faq.omra.a2">
                                 من المتوقع أن تبدأ إجراءات التسجيل المبكر لحج 2027 (1447 هـ - 1448 هـ) في النصف الثاني من عام 2025 أو بداية 2027 حسب التعليمات الرسمية. الشروط الأساسية: أن يكون المتقدم مسلماً بالغاً عاقلاً، جواز سفر صالح لمدة 6 أشهر، استكمال التطعيمات المطلوبة، دفع التكاليف المقررة. ننصح بالتسجيل المبكر لضمان المقعد.
                             </p>
                         </div>
@@ -2520,16 +2689,16 @@
                 </div>
 
                 <!-- Catégorie : Visas -->
-                <div class="mb-12 faq-category">
-                    <h3 class="text-3xl font-black text-blue-800 mb-6 border-r-8 border-blue-600 pr-4" data-i18n="faq.cat_visa">🛂 التأشيرات: أوروبا، أفريقيا، آسيا</h3>
+                <div class="mb-10 faq-category">
+                    <h3 class="text-xl sm:text-2xl md:text-3xl font-black text-blue-800 mb-5 border-s-8 border-blue-600 ps-4" data-i18n="faq.cat_visa">🛂 التأشيرات: أوروبا، أفريقيا، آسيا</h3>
                     
                     <div class="faq-item">
                         <div class="faq-accordion-header" onclick="toggleFaq(this)">
-                            <h4 class="text-xl font-black text-blue-800" data-i18n="faq.visa.q1">وكالتكم تقدم تأشيرات لأي دول؟ وكيف يمكنني التقديم؟</h4>
+                            <h4 class="text-base sm:text-lg font-black text-blue-800" data-i18n="faq.visa.q1">وكالتكم تقدم تأشيرات لأي دول؟ وكيف يمكنني التقديم؟</h4>
                             <i class="fas fa-chevron-down faq-accordion-chevron"></i>
                         </div>
                         <div class="faq-accordion-body">
-                            <p class="text-gray-700" data-i18n="faq.visa.a1">
+                            <p class="text-sm sm:text-base text-gray-700 leading-relaxed" data-i18n="faq.visa.a1">
                                 نعم، نقدم خدمات التقديم والتوجيه للحصول على التأشيرات السياحية لعدد كبير من الدول: أوروبا (شنغن)، أفريقيا (مصر، تونس، نيجيريا...)، آسيا (السعودية، الإمارات، قطر، ماليزيا...). للبدء، تواصل معنا لتزويدنا بجواز سفرك، صور شخصية، وأي وثائق إضافية حسب الدولة المستهدفة.
                             </p>
                         </div>
@@ -2537,11 +2706,11 @@
                     
                     <div class="faq-item">
                         <div class="faq-accordion-header" onclick="toggleFaq(this)">
-                            <h4 class="text-xl font-black text-blue-800" data-i18n="faq.visa.q2">ما هي المستندات الأساسية المطلوبة لتأشيرة شنغن (أوروبا) من المغرب؟</h4>
+                            <h4 class="text-base sm:text-lg font-black text-blue-800" data-i18n="faq.visa.q2">ما هي المستندات الأساسية المطلوبة لتأشيرة شنغن (أوروبا) من المغرب؟</h4>
                             <i class="fas fa-chevron-down faq-accordion-chevron"></i>
                         </div>
                         <div class="faq-accordion-body">
-                            <p class="text-gray-700" data-i18n="faq.visa.a2">
+                            <p class="text-sm sm:text-base text-gray-700 leading-relaxed" data-i18n="faq.visa.a2">
                                 المستندات الأساسية: استمارة طلب التأشيرة، جواز سفر صالح، صور شخصية، تأمين صحي للسفر، حجوزات الطيران والفنادق (وهمية أو مؤكدة)، إثبات الوسائل المالية (كشوف حساب بنكي)، إثبات العودة (خطاب عمل، عقد كراء). نحن نساعدك في تجهيز ملف متكامل.
                             </p>
                         </div>
@@ -2549,16 +2718,16 @@
                 </div>
 
                 <!-- Catégorie : Billets & Hôtels -->
-                <div class="mb-12 faq-category">
-                    <h3 class="text-3xl font-black text-blue-800 mb-6 border-r-8 border-blue-600 pr-4" data-i18n="faq.cat_travel">✈️ تذاكر الطيران والفنادق والرحلات السياحية</h3>
+                <div class="mb-10 faq-category">
+                    <h3 class="text-xl sm:text-2xl md:text-3xl font-black text-blue-800 mb-5 border-s-8 border-blue-600 ps-4" data-i18n="faq.cat_travel">✈️ تذاكر الطيران والفنادق والرحلات السياحية</h3>
                     
                     <div class="faq-item">
                         <div class="faq-accordion-header" onclick="toggleFaq(this)">
-                            <h4 class="text-xl font-black text-blue-800" data-i18n="faq.travel.q1">كيف يمكنني حجز تذكرة طيران رخيصة وفندق مناسب من خلالكم؟</h4>
+                            <h4 class="text-base sm:text-lg font-black text-blue-800" data-i18n="faq.travel.q1">كيف يمكنني حجز تذكرة طيران رخيصة وفندق مناسب من خلالكم؟</h4>
                             <i class="fas fa-chevron-down faq-accordion-chevron"></i>
                         </div>
                         <div class="faq-accordion-body">
-                            <p class="text-gray-700" data-i18n="faq.travel.a1">
+                            <p class="text-sm sm:text-base text-gray-700 leading-relaxed" data-i18n="faq.travel.a1">
                                 تواصل معنا عبر الهاتف أو الواتساب، أخبرنا بوجهتك، تواريخ سفرك، عدد المسافرين. سيقوم فريقنا بالبحث في أنظمة الحجز العالمية ومقارنة الأسعار لتقديم أفضل العروض المتاحة التي تناسب ميزانيتك.
                             </p>
                         </div>
@@ -2566,11 +2735,11 @@
                     
                     <div class="faq-item">
                         <div class="faq-accordion-header" onclick="toggleFaq(this)">
-                            <h4 class="text-xl font-black text-blue-800" data-i18n="faq.travel.q2">ما هي أنواع الرحلات السياحية التي تنظمونها؟</h4>
+                            <h4 class="text-base sm:text-lg font-black text-blue-800" data-i18n="faq.travel.q2">ما هي أنواع الرحلات السياحية التي تنظمونها؟</h4>
                             <i class="fas fa-chevron-down faq-accordion-chevron"></i>
                         </div>
                         <div class="faq-accordion-body">
-                            <p class="text-gray-700" data-i18n="faq.travel.a2">
+                            <p class="text-sm sm:text-base text-gray-700 leading-relaxed" data-i18n="faq.travel.a2">
                                 نقدم برامج سياحية متنوعة: رحلات عائلية، رحلات شهر العسل، رحلات ثقافية، مغامرات، سياحة دينية. اتصل بنا لتصميم رحلة أحلامك.
                             </p>
                         </div>
@@ -2578,16 +2747,16 @@
                 </div>
 
                 <!-- Contact CTA -->
-                <div class="text-center mt-12">
-                    <a href="https://wa.me/212623945729" target="_blank" class="inline-block bg-green-600 text-white px-10 py-4 rounded-full text-xl font-bold hover:bg-green-700 transition shadow-lg" onclick="trackEvent('faq_whatsapp')">
-                        <i class="fab fa-whatsapp mr-2"></i> <span data-i18n="faq.contact_btn">تواصل معنا على واتساب</span>
+                <div class="text-center mt-10">
+                    <a href="https://wa.me/212623945729" target="_blank" class="inline-flex items-center gap-2.5 bg-green-600 text-white px-7 sm:px-10 py-3.5 sm:py-4 rounded-full text-base sm:text-xl font-bold hover:bg-green-700 transition shadow-lg" onclick="trackEvent('faq_whatsapp')">
+                        <i class="fab fa-whatsapp"></i> <span data-i18n="faq.contact_btn">تواصل معنا على واتساب</span>
                     </a>
                 </div>
             </div>
         </section>
 
         <!-- ========== BLOG PAGE ========== -->
-        <section id="blog" class="page-section py-20 px-6 bg-gradient-to-b from-slate-50 to-white">
+        <section id="blog" class="page-section py-12 md:py-16 px-4 sm:px-6 bg-gradient-to-b from-slate-50 to-white">
             <div class="max-w-4xl mx-auto">
                 <!-- Article de blog -->
                 <article class="blog-article">
@@ -2607,7 +2776,7 @@
                     <h3 data-i18n="blog.chap1_sub1">لماذا تختار وكالة سفريات لعمرتك وحجك في 2027؟</h3>
                     <ul>
                         <li data-i18n="blog.chap1_li1">خبرة تمتد لسنوات في تنظيم رحلات العمرة والحج.</li>
-                        <li data-i18n="blog.chap1_li2"><a href="#offers" class="text-blue-600 hover:underline">باقات متنوعة 2027</a>: اقتصادية، تميز، فاخرة (VIP).</li>
+                        <li><span data-i18n="blog.chap1_li2">باقات متنوعة 2027: اقتصادية، تميز، فاخرة (VIP).</span> (<a href="#offers" onclick="navigateToSection(event, 'offers')" class="text-blue-600 hover:underline font-bold" data-i18n="nav.offers">عروضنا</a>)</li>
                         <li data-i18n="blog.chap1_li3">استخدام التكنولوجيا الحديثة لمتابعة رحلتك.</li>
                         <li data-i18n="blog.chap1_li4">الدعم الكامل من لحظة الحجز حتى العودة.</li>
                     </ul>
@@ -2615,7 +2784,7 @@
                     <h3 data-i18n="blog.chap1_sub2">خطوات حجز العمرة أو الحج لعام 2027:</h3>
                     <ol>
                         <li data-i18n="blog.chap1_step1">التواصل والاستشارة لتحديد احتياجاتك.</li>
-                        <li data-i18n="blog.chap1_step2">اختيار <a href="#offers" class="text-blue-600 hover:underline">الباقة المناسبة</a>.</li>
+                        <li><span data-i18n="blog.chap1_step2">اختيار الباقة المناسبة.</span> (<a href="#offers" onclick="navigateToSection(event, 'offers')" class="text-blue-600 hover:underline font-bold" data-i18n="nav.offers">عروضنا</a>)</li>
                         <li data-i18n="blog.chap1_step3">الحجز المبدئي بدفع عربون.</li>
                         <li data-i18n="blog.chap1_step4">تجهيز المستندات (جواز سفر، صور).</li>
                         <li data-i18n="blog.chap1_step5">إجراءات التأشيرة الإلكترونية.</li>
@@ -2677,15 +2846,11 @@
                     <!-- Conclusion -->
                     <h2 data-i18n="blog.conclusion_title">خاتمة: رحلتك تبدأ من هنا</h2>
                     <p data-i18n="blog.conclusion_text">
-عام 2027 يفتح أمامك آفاقاً جديدة لاكتشاف أجمل الوجهات حول العالم. مع وكالة سفرياتنا، نساعدك على التخطيط لرحلتك بكل سهولة واحترافية، من **حجز الرحلات والفنادق** إلى **خدمات التأشيرات والسفر من المغرب** نحو مختلف الوجهات الدولية.
-
-سواء كنت تبحث عن **رحلة سياحية مميزة، رحلة روحانية إلى البقاع المقدسة، رحلة عائلية، أو مغامرة لاكتشاف وجهات جديدة**، نوفر لك حلول سفر مصممة حسب احتياجاتك وميزانيتك، مع مواكبة احترافية قبل وأثناء رحلتك.
-
-ابدأ التخطيط لرحلتك القادمة بثقة. **تواصل معنا اليوم للحصول على استشارة مجانية** واكتشف أفضل خيارات السفر والعروض المتاحة لعام 2027.
+                        عام 2027 يفتح أمامك آفاقاً جديدة لاكتشاف أجمل الوجهات حول العالم. مع وكالة أسفار سحاب، نساعدك على التخطيط لرحلتك بكل سهولة واحترافية، من حجز الرحلات والفنادق إلى خدمات التأشيرات والسفر من المغرب نحو مختلف الوجهات الدولية. ابدأ التخطيط لرحلتك القادمة بثقة وتواصل معنا اليوم للحصول على استشارة مجانية.
                     </p>
 
                     <div class="text-center mt-10">
-                        <a href="https://wa.me/212623945729" target="_blank" class="bg-green-600 text-white px-8 py-4 rounded-full text-xl font-bold hover:bg-green-700 transition shadow-lg inline-flex items-center gap-2" onclick="trackEvent('blog_cta')">
+                        <a href="https://wa.me/212623945729" target="_blank" class="bg-green-600 text-white px-7 sm:px-9 py-3.5 sm:py-4 rounded-full text-base sm:text-xl font-bold hover:bg-green-700 transition shadow-lg inline-flex items-center gap-2" onclick="trackEvent('blog_cta')">
                             <i class="fab fa-whatsapp"></i> <span data-i18n="blog.cta">تواصل معنا الآن</span>
                         </a>
                     </div>
@@ -2693,23 +2858,21 @@
             </div>
         </section>
 
-        <!-- ========== VLOGS SECTION (MODIFIÉE : 4 VIDÉOS 9/16 UNIQUEMENT) ========== -->
-        <section id="vlogs" class="page-section py-20 px-6 bg-gradient-to-br from-blue-50 to-white">
-            <!-- ... (le contenu existant reste tel quel, avec les modifications de chargement paresseux si nécessaire) -->
-            <!-- Les vidéos ont déjà des balises <video controls preload="metadata">, c'est bien. -->
+        <!-- ========== VLOGS SECTION (4 VIDÉOS 9/16) ========== -->
+        <section id="vlogs" class="page-section py-12 md:py-16 px-4 sm:px-6 bg-gradient-to-br from-blue-50 to-white">
             <div class="max-w-7xl mx-auto">
                 <!-- En-tête SEO -->
-                <div class="text-center mb-16">
-                    <h2 class="text-4xl md:text-6xl font-black text-blue-900 mb-4" data-i18n="vlogs.title">Nos Vlogs : Vivez l'expérience Sahab Voyages en vidéo</h2>
-                    <p class="text-xl text-gray-700 max-w-3xl mx-auto" data-i18n="vlogs.subtitle">
+                <div class="text-center mb-10 md:mb-14">
+                    <h2 class="text-2xl sm:text-4xl lg:text-5xl font-black text-blue-900 mb-4 leading-tight" data-i18n="vlogs.title">Nos Vlogs : Vivez l'expérience Sahab Voyages en vidéo</h2>
+                    <p class="text-sm sm:text-lg md:text-xl text-gray-700 max-w-3xl mx-auto" data-i18n="vlogs.subtitle">
                         Découvrez des témoignages, conseils de voyage et moments forts de nos circuits Omra, Hajj et séjours touristiques. 
                         Des images authentiques pour vous inspirer avant votre départ.
                     </p>
-                    <div class="w-24 h-1 bg-gold mx-auto mt-6" style="background:var(--sahab-gold)"></div>
+                    <div class="w-24 h-1 mx-auto mt-6 rounded-full" style="background:var(--sahab-gold)"></div>
                 </div>
 
                 <!-- Grille de vidéos (4 vidéos au format portrait 9/16) -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 lg:gap-7">
                     
                     <!-- Vlog 1 : Vidéo 1 (Nasser Mohammed chez Sahab) -->
                     <div class="vlog-card">
@@ -2966,26 +3129,26 @@
             </script>
         </section>
 
-<!-- ========== CONTACT SECTION (SANS FAQ) ========== -->
-<section id="contact" class="page-section py-20 px-6 bg-white">
+<!-- ========== CONTACT SECTION ========== -->
+<section id="contact" class="page-section py-12 md:py-16 px-4 sm:px-6 bg-white">
     <div class="max-w-7xl mx-auto">
-        <div class="text-center mb-16">
-            <h2 class="text-4xl md:text-6xl font-black text-blue-900 mb-6" data-i18n="contact.title">Prêt à organiser votre voyage ? Contactez nos experts</h2>
-            <p class="text-xl text-gray-600 max-w-3xl mx-auto" data-i18n="contact.subtitle">Pour l'Omra, les visas, les billets ou les circuits, notre équipe est là pour vous conseiller sans engagement.</p>
+        <div class="text-center mb-10 md:mb-14">
+            <h2 class="text-2xl sm:text-4xl lg:text-5xl font-black text-blue-900 mb-4 leading-tight" data-i18n="contact.title">Prêt à organiser votre voyage ? Contactez nos experts</h2>
+            <p class="text-sm sm:text-lg md:text-xl text-gray-600 max-w-3xl mx-auto" data-i18n="contact.subtitle">Pour l'Omra, les visas, les billets ou les circuits, notre équipe est là pour vous conseiller sans engagement.</p>
         </div>
         
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
             <!-- Contact Info -->
             <div>
                 <!-- Casablanca Siège -->
-                <div class="bg-gradient-to-br from-blue-50 to-white p-8 rounded-3xl shadow-xl border-t-4 border-blue-600 mb-8">
+                <div class="bg-gradient-to-br from-blue-50 to-white p-6 sm:p-8 rounded-3xl shadow-lg border-t-4 border-blue-600 mb-6 sm:mb-8">
                     <div class="flex items-center gap-4 mb-6">
-                        <div class="w-16 h-16 rounded-full bg-blue-600 flex items-center justify-center">
-                            <i class="fas fa-building text-white text-2xl"></i>
+                        <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-blue-600 flex items-center justify-center shrink-0">
+                            <i class="fas fa-building text-white text-xl sm:text-2xl"></i>
                         </div>
                         <div>
-                            <h3 class="text-2xl font-black text-blue-900">Agence Casablanca – Bernoussi</h3>
-                            <p class="text-gray-600 font-semibold" data-i18n="contact.main_office">Bureau Principal</p>
+                            <h3 class="text-lg sm:text-2xl font-black text-blue-900">Agence Casablanca – Bernoussi</h3>
+                            <p class="text-sm text-gray-600 font-semibold" data-i18n="contact.main_office">Bureau Principal</p>
                         </div>
                     </div>
                     
@@ -2996,9 +3159,9 @@
                             </div>
                             <div>
                                 <p class="font-bold text-gray-800 mb-1" data-i18n="contact.address_title">Adresse:</p>
-                                <p class="text-gray-700">Aml 4, Rue 27, N°44<br>Bernoussi, Casablanca</p>
-                                <a href="https://maps.app.goo.gl/MHqbXvwNqKXNGiEo7" target="_blank" class="inline-block mt-2 text-blue-600 font-bold hover:underline text-sm" data-i18n="contact.view_map">
-                                    <i class="fas fa-external-link-alt mr-1"></i>Voir sur la carte
+                                <p class="text-sm sm:text-base text-gray-700">Aml 4, Rue 27, N°44<br>Bernoussi, Casablanca</p>
+                                <a href="https://maps.app.goo.gl/MHqbXvwNqKXNGiEo7" target="_blank" class="inline-flex items-center gap-1.5 mt-2 text-blue-600 font-bold hover:underline text-sm">
+                                    <i class="fas fa-external-link-alt"></i> <span data-i18n="contact.view_map">Voir sur la carte</span>
                                 </a>
                             </div>
                         </div>
@@ -3009,11 +3172,11 @@
                             </div>
                             <div class="flex-1">
                                 <p class="font-bold text-gray-800 mb-2" data-i18n="contact.whatsapp">WhatsApp:</p>
-                                <div class="grid grid-cols-1 gap-2">
-                                    <a href="https://wa.me/212666123893" target="_blank" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg font-bold text-center transition flex items-center justify-center gap-2" onclick="trackEvent('contact_wa_casa1')">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                    <a href="https://wa.me/212666123893" target="_blank" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg font-bold text-sm text-center transition flex items-center justify-center gap-2" dir="ltr" onclick="trackEvent('contact_wa_casa1')">
                                         <i class="fab fa-whatsapp"></i> +212 666 12 38 93
                                     </a>
-                                    <a href="https://wa.me/212666429978" target="_blank" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg font-bold text-center transition flex items-center justify-center gap-2" onclick="trackEvent('contact_wa_casa2')">
+                                    <a href="https://wa.me/212666429978" target="_blank" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg font-bold text-sm text-center transition flex items-center justify-center gap-2" dir="ltr" onclick="trackEvent('contact_wa_casa2')">
                                         <i class="fab fa-whatsapp"></i> +212 666 42 99 78
                                     </a>
                                 </div>
@@ -3026,21 +3189,21 @@
                             </div>
                             <div>
                                 <p class="font-bold text-gray-800 mb-1" data-i18n="contact.phone_title">Téléphone:</p>
-                                <a href="tel:0522759167" class="text-blue-600 hover:text-blue-800 font-bold text-lg" dir="ltr">05 22 75 91 67</a>
+                                <a href="tel:0522759167" class="text-blue-600 hover:text-blue-800 font-bold text-base sm:text-lg" dir="ltr">05 22 75 91 67</a>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Casablanca Ain Chock -->
-                <div class="bg-gradient-to-br from-purple-50 to-white p-8 rounded-3xl shadow-xl border-t-4 border-purple-600 mb-8">
+                <div class="bg-gradient-to-br from-purple-50 to-white p-6 sm:p-8 rounded-3xl shadow-lg border-t-4 border-purple-600 mb-6 sm:mb-8">
                     <div class="flex items-center gap-4 mb-6">
-                        <div class="w-16 h-16 rounded-full bg-purple-600 flex items-center justify-center">
-                            <i class="fas fa-building text-white text-2xl"></i>
+                        <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-purple-600 flex items-center justify-center shrink-0">
+                            <i class="fas fa-building text-white text-xl sm:text-2xl"></i>
                         </div>
                         <div>
-                            <h3 class="text-2xl font-black text-purple-900">Agence Ain Chock – Casablanca</h3>
-                            <p class="text-gray-600 font-semibold" data-i18n="contact.branch_ainchock">Succursale Ain Chock</p>
+                            <h3 class="text-lg sm:text-2xl font-black text-purple-900">Agence Ain Chock – Casablanca</h3>
+                            <p class="text-sm text-gray-600 font-semibold" data-i18n="contact.branch_ainchock">Succursale Ain Chock</p>
                         </div>
                     </div>
                     
@@ -3051,7 +3214,10 @@
                             </div>
                             <div>
                                 <p class="font-bold text-gray-800 mb-1" data-i18n="contact.address_title">Adresse:</p>
-                                <p class="text-gray-700">Kissariat Mosque Al Mossalla, N B1<br>Ain Chock, Casablanca</p>
+                                <p class="text-sm sm:text-base text-gray-700">Kissariat Mosque Al Mossalla, N B1<br>Ain Chock, Casablanca</p>
+                                <a href="https://maps.google.com/?q=Kissariat+Mosque+Al+Mossalla+Ain+Chock+Casablanca" target="_blank" class="inline-flex items-center gap-1.5 mt-2 text-purple-700 font-bold hover:underline text-sm">
+                                    <i class="fas fa-external-link-alt"></i> <span data-i18n="contact.view_map">Voir sur la carte</span>
+                                </a>
                             </div>
                         </div>
                         
@@ -3061,11 +3227,11 @@
                             </div>
                             <div class="flex-1">
                                 <p class="font-bold text-gray-800 mb-2" data-i18n="contact.whatsapp">WhatsApp:</p>
-                                <div class="grid grid-cols-1 gap-2">
-                                    <a href="https://wa.me/212623945729" target="_blank" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg font-bold text-center transition flex items-center justify-center gap-2" onclick="trackEvent('contact_wa_ainchock1')">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                    <a href="https://wa.me/212623945729" target="_blank" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg font-bold text-sm text-center transition flex items-center justify-center gap-2" dir="ltr" onclick="trackEvent('contact_wa_ainchock1')">
                                         <i class="fab fa-whatsapp"></i> +212 623 94 57 29
                                     </a>
-                                    <a href="https://wa.me/212666313357" target="_blank" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg font-bold text-center transition flex items-center justify-center gap-2" onclick="trackEvent('contact_wa_ainchock2')">
+                                    <a href="https://wa.me/212666313357" target="_blank" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg font-bold text-sm text-center transition flex items-center justify-center gap-2" dir="ltr" onclick="trackEvent('contact_wa_ainchock2')">
                                         <i class="fab fa-whatsapp"></i> +212 666 31 33 57
                                     </a>
                                 </div>
@@ -3078,30 +3244,29 @@
                             </div>
                             <div>
                                 <p class="font-bold text-gray-800 mb-1" data-i18n="contact.phone_title">Téléphone:</p>
-                                <a href="tel:0522508334" class="text-purple-600 hover:text-purple-800 font-bold text-lg" dir="ltr">05 22 50 83 34</a>
+                                <a href="tel:0522508334" class="text-purple-600 hover:text-purple-800 font-bold text-base sm:text-lg" dir="ltr">05 22 50 83 34</a>
                             </div>
                         </div>
                     </div>
                 </div>
                 
-                
                 <!-- Email, Horaires & TikTok -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
                     <div class="contact-info-card">
                         <div class="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center mb-4">
                             <i class="fas fa-envelope text-red-600 text-xl"></i>
                         </div>
-                        <h3 class="text-xl font-bold mb-3" data-i18n="contact.email_title">Email</h3>
-                        <p class="text-gray-700"><a href="mailto:agencesahab@gmail.com" class="hover:text-red-700 break-all">agencesahab@gmail.com</a></p>
+                        <h3 class="text-lg sm:text-xl font-bold mb-2" data-i18n="contact.email_title">Email</h3>
+                        <p class="text-sm text-gray-700"><a href="mailto:agencesahab@gmail.com" class="hover:text-red-700 break-all font-semibold">agencesahab@gmail.com</a></p>
                     </div>
 
                     <div class="contact-info-card">
                         <div class="w-12 h-12 rounded-full bg-black text-white flex items-center justify-center mb-4 shadow-md">
                             <i class="fab fa-tiktok text-xl"></i>
                         </div>
-                        <h3 class="text-xl font-bold mb-3">TikTok Officiel</h3>
-                        <p class="text-gray-700 mb-3 text-sm" data-i18n="contact.tiktok_desc">Vidéos, conseils et vlogs en direct</p>
-                        <a href="https://www.tiktok.com/@sahab_voyages?_r=1&_t=ZS-9BDPAlY5mTe" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-black hover:bg-gray-800 text-white font-bold px-4 py-2 rounded-xl text-sm transition shadow" onclick="trackEvent('contact_tiktok')">
+                        <h3 class="text-lg sm:text-xl font-bold mb-2">TikTok Officiel</h3>
+                        <p class="text-gray-700 mb-3 text-xs sm:text-sm" data-i18n="contact.tiktok_desc">Vidéos, conseils et vlogs en direct</p>
+                        <a href="https://www.tiktok.com/@sahab_voyages?_r=1&_t=ZS-9BDPAlY5mTe" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-black hover:bg-gray-800 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm transition shadow" onclick="trackEvent('contact_tiktok')">
                             <i class="fab fa-tiktok"></i> @sahab_voyages
                         </a>
                     </div>
@@ -3110,50 +3275,108 @@
                         <div class="w-12 h-12 rounded-full bg-amber-100 flex items-center justify-center mb-4">
                             <i class="fas fa-clock text-amber-600 text-xl"></i>
                         </div>
-                        <h3 class="text-xl font-bold mb-3" data-i18n="contact.hours_title">Horaires</h3>
-                        <div class="space-y-2">
-                            <p class="text-gray-700 flex justify-between"><span data-i18n="contact.days1">Lun - Jeu</span> <span>09:00 – 18:30</span></p>
-                            <p class="text-gray-700 flex justify-between"><span data-i18n="contact.days2">Vendredi</span> <span>09:00 – 18:30</span></p>
-                            <p class="text-gray-700 flex justify-between"><span data-i18n="contact.days3">Samedi</span> <span>09:00 – 13:00</span></p>
-                            <p class="text-red-600 font-bold flex justify-between"><span data-i18n="contact.days4">Dimanche</span> <span>Fermé</span></p>
+                        <h3 class="text-lg sm:text-xl font-bold mb-3" data-i18n="contact.hours_title">Horaires</h3>
+                        <div class="space-y-1.5 text-xs sm:text-sm">
+                            <p class="text-gray-700 flex justify-between gap-2"><span data-i18n="contact.days1">Lun - Jeu</span> <span dir="ltr">09:00 – 18:30</span></p>
+                            <p class="text-gray-700 flex justify-between gap-2"><span data-i18n="contact.days2">Vendredi</span> <span dir="ltr">09:00 – 18:30</span></p>
+                            <p class="text-gray-700 flex justify-between gap-2"><span data-i18n="contact.days3">Samedi</span> <span dir="ltr">09:00 – 13:00</span></p>
+                            <p class="text-red-600 font-bold flex justify-between gap-2"><span data-i18n="contact.days4">Dimanche</span> <span data-i18n="footer.closed">Fermé</span></p>
                         </div>
                     </div>
                 </div>
             </div>
             
-            <!-- Map -->
-            <div class="contact-map">
-                <iframe 
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3323.987618178081!2d-7.589123884797123!3d33.58512998073435!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzPCsDM1JzA2LjUiTiA3wrAzNScxNC4xIlc!5e0!3m2!1sfr!2sma!4v1645471234567!5m2!1sfr!2sma" 
-                    width="100%" 
-                    height="100%" 
-                    style="border:0; border-radius: 20px;" 
-                    allowfullscreen="" 
-                    loading="lazy" 
-                    referrerpolicy="no-referrer-when-downgrade">
-                </iframe>
+            <!-- Right Column: Quick Quote Form + Interactive Map -->
+            <div class="flex flex-col gap-6 sm:gap-8">
+                <!-- Quick Contact / Quote Request Form -->
+                <div class="bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-lg">
+                    <div class="mb-5">
+                        <h3 class="text-xl sm:text-2xl font-black text-blue-950 mb-1" data-i18n="contact.form_title">Demande de devis rapide</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 font-medium" data-i18n="contact.form_subtitle">Remplissez vos informations et recevez une réponse immédiate sur WhatsApp.</p>
+                    </div>
+                    <form id="contactQuickForm" onsubmit="submitQuickContact(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-black text-gray-700 mb-1.5" data-i18n="contact.form_name">Nom complet</label>
+                                <input type="text" id="qcName" required placeholder="Ahmed..." class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-600">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-black text-gray-700 mb-1.5" data-i18n="contact.form_phone">Téléphone / WhatsApp</label>
+                                <input type="tel" id="qcPhone" required placeholder="06..." dir="ltr" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-600">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-black text-gray-700 mb-1.5" data-i18n="contact.form_service">Service souhaité</label>
+                                <select id="qcService" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                                    <option value="Omra & Hajj 2027" data-i18n="services.omra">Omra & Hajj 2027</option>
+                                    <option value="Visa Touristique" data-i18n="services.visa">Visa Touristique</option>
+                                    <option value="Circuit & Séjour" data-i18n="services.travel">Circuits & Séjours</option>
+                                    <option value="Billet d'avion & Hôtel" data-i18n="offers.tickets_hotels">Billets & Hôtels</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-black text-gray-700 mb-1.5" data-i18n="contact.form_branch">Agence préférée</label>
+                                <select id="qcBranch" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                                    <option value="212666123893" data-i18n="contact.map_bernoussi">Siège Sidi Bernoussi</option>
+                                    <option value="212623945729" selected data-i18n="contact.map_ainchock">Agence Ain Chock</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black text-gray-700 mb-1.5" data-i18n="contact.form_msg">Détails (dates, nombre de personnes...)</label>
+                            <textarea id="qcMessage" rows="2" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-600" placeholder="..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-black py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2.5 text-sm sm:text-base cursor-pointer">
+                            <i class="fab fa-whatsapp text-xl"></i>
+                            <span data-i18n="contact.form_submit">Envoyer ma demande sur WhatsApp</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Map Switcher + Map -->
+                <div class="space-y-3">
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" id="mapBtnBernoussi" onclick="switchContactMap('bernoussi')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-black bg-blue-900 text-white shadow transition cursor-pointer" data-i18n="contact.map_bernoussi">Siège Sidi Bernoussi</button>
+                        <button type="button" id="mapBtnAinchock" onclick="switchContactMap('ainchock')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-black bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer" data-i18n="contact.map_ainchock">Agence Ain Chock</button>
+                    </div>
+                    <div class="contact-map">
+                        <iframe id="contactMapFrame"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3323.987618178081!2d-7.589123884797123!3d33.58512998073435!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzPCsDM1JzA2LjUiTiA3wrAzNScxNC4xIlc!5e0!3m2!1sfr!2sma!4v1645471234567!5m2!1sfr!2sma" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0; border-radius: 20px;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 </section>
     </main>
 
-    <!-- ========== FLOATING WHATSAPP BUTTONS ========== -->
+    <!-- ========== FLOATING WHATSAPP & BACK-TO-TOP BUTTONS ========== -->
     <div class="floating-container">
-        <a href="https://wa.me/212623945729" target="_blank" class="float-btn btn-wa-float" title="Casablanca - Bureau principal" onclick="trackEvent('float_wa_casa')">
+        <button type="button" id="backToTopBtn" class="btn-top-float" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Retour en haut" aria-label="Retour en haut">
+            <i class="fas fa-chevron-up"></i>
+        </button>
+        <a href="https://wa.me/212623945729" target="_blank" class="float-btn btn-wa-float" title="Casablanca - WhatsApp Sahab Voyages" aria-label="WhatsApp Sahab Voyages" onclick="trackEvent('float_wa_casa')">
             <i class="fab fa-whatsapp"></i>
         </a>
     </div>
 
     <!-- ========== FOOTER ========== -->
-    <footer class="bg-gray-950 text-white py-20 px-6">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 items-start">
+    <footer class="bg-gray-950 text-white py-14 md:py-16 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 items-start">
             <!-- Logo & Présentation -->
-            <div class="flex flex-col items-center md:items-start">
+            <div class="flex flex-col items-center md:items-start text-center md:text-start">
                 <a href="#home" onclick="navigateToSection(event, 'home')" class="cursor-pointer">
-                    <img src="https://res.cloudinary.com/dkusr0hu1/image/upload/v1766748193/LOGO_SAHAB_cr3qjr.png" alt="Sahab Logo" class="h-28 mb-4 brightness-125 hover:opacity-90 transition" loading="lazy" width="112" height="112">
+                    <img src="https://res.cloudinary.com/dkusr0hu1/image/upload/v1766748193/LOGO_SAHAB_cr3qjr.png" alt="Sahab Logo" class="h-24 sm:h-28 mb-4 brightness-125 hover:opacity-90 transition" loading="lazy" width="112" height="112">
                 </a>
-                <p class="text-gray-400 font-semibold text-center md:text-left text-sm" data-i18n="footer.tagline">L'excellence au service de vos voyages</p>
+                <p class="text-gray-400 font-semibold text-sm" data-i18n="footer.tagline">L'excellence au service de vos voyages</p>
                 <div class="mt-4 text-gray-400 text-xs space-y-1">
                     <p class="font-bold text-white text-sm">Sahab Voyages – أسفار سحاب</p>
                     <p>Billets d'avion & Hôtels Makkah / Madinah</p>
@@ -3164,7 +3387,7 @@
 
             <!-- Navigation Rapide -->
             <div class="flex flex-col items-center md:items-start">
-                <h4 class="text-lg font-black mb-6 border-b-2 border-blue-600 pb-2 text-white flex items-center gap-2">
+                <h4 class="text-lg font-black mb-5 border-b-2 border-blue-600 pb-2 text-white flex items-center gap-2">
                     <i class="fas fa-compass text-blue-500"></i>
                     <span data-i18n="footer.quick_nav">Navigation</span>
                 </h4>
@@ -3182,7 +3405,7 @@
 
             <!-- Top Offres direct links -->
             <div class="flex flex-col items-center md:items-start">
-                <h4 class="text-lg font-black mb-6 border-b-2 border-amber-500 pb-2 text-white flex items-center gap-2">
+                <h4 class="text-lg font-black mb-5 border-b-2 border-amber-500 pb-2 text-white flex items-center gap-2">
                     <i class="fas fa-star text-amber-500"></i>
                     <span data-i18n="footer.top_offers">Nos Meilleures Offres</span>
                 </h4>
@@ -3198,39 +3421,39 @@
 
             <!-- Adresses, Horaires & Réseaux sociaux -->
             <div class="flex flex-col items-center md:items-start">
-                <h4 class="text-lg font-black mb-6 border-b-2 border-emerald-500 pb-2 text-white flex items-center gap-2">
+                <h4 class="text-lg font-black mb-5 border-b-2 border-emerald-500 pb-2 text-white flex items-center gap-2">
                     <i class="fas fa-map-marker-alt text-emerald-500"></i>
                     <span data-i18n="footer.addresses_title">Nos Adresses & Contact</span>
                 </h4>
                 <div class="space-y-4 text-gray-400 w-full text-xs">
-                    <div class="bg-gray-900 p-3.5 rounded-xl border-l-4 border-blue-500">
+                    <div class="bg-gray-900 p-3.5 rounded-xl border-s-4 border-blue-500">
                         <p class="font-black text-white text-xs mb-1">🏢 Siège Bernoussi – Casablanca</p>
                         <p class="text-[11px] mb-2 text-gray-400">AMAL 4, Rue 27, N°44 – Bernoussi</p>
                         <div class="space-y-1">
-                            <a href="tel:0522759167" class="flex gap-2 hover:text-blue-400 transition"><i class="fas fa-phone text-blue-500"></i> 05 22 75 91 67</a>
-                            <a href="https://wa.me/212666123893" target="_blank" class="flex gap-2 hover:text-green-400 transition"><i class="fab fa-whatsapp text-green-500"></i> 06 66 12 38 93</a>
+                            <a href="tel:0522759167" class="flex gap-2 hover:text-blue-400 transition" dir="ltr"><i class="fas fa-phone text-blue-500"></i> 05 22 75 91 67</a>
+                            <a href="https://wa.me/212666123893" target="_blank" class="flex gap-2 hover:text-green-400 transition" dir="ltr"><i class="fab fa-whatsapp text-green-500"></i> 06 66 12 38 93</a>
                         </div>
                     </div>
-                    <div class="bg-gray-900 p-3.5 rounded-xl border-l-4 border-purple-500">
+                    <div class="bg-gray-900 p-3.5 rounded-xl border-s-4 border-purple-500">
                         <p class="font-black text-white text-xs mb-1">🏢 Agence Ain Chock – Casablanca</p>
                         <p class="text-[11px] mb-2 text-gray-400">Kissariat Mosque Al Mossalla, N B1</p>
                         <div class="space-y-1">
-                            <a href="tel:0522508334" class="flex gap-2 hover:text-blue-400 transition"><i class="fas fa-phone text-blue-500"></i> 05 22 50 83 34</a>
-                            <a href="https://wa.me/212623945729" target="_blank" class="flex gap-2 hover:text-green-400 transition"><i class="fab fa-whatsapp text-green-500"></i> 06 23 94 57 29</a>
+                            <a href="tel:0522508334" class="flex gap-2 hover:text-blue-400 transition" dir="ltr"><i class="fas fa-phone text-blue-500"></i> 05 22 50 83 34</a>
+                            <a href="https://wa.me/212623945729" target="_blank" class="flex gap-2 hover:text-green-400 transition" dir="ltr"><i class="fab fa-whatsapp text-green-500"></i> 06 23 94 57 29</a>
                         </div>
                     </div>
-                    <div class="flex gap-3 pt-2">
-                        <a href="https://www.tiktok.com/@sahab_voyages?_r=1&_t=ZS-9BDPAlY5mTe" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-gray-900 hover:bg-white hover:text-black flex items-center justify-center transition" title="TikTok @sahab_voyages" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
-                        <a href="https://www.instagram.com/sahabvoyages" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-gray-900 hover:bg-white hover:text-pink-600 flex items-center justify-center transition" title="Instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="https://wa.me/212623945729" target="_blank" class="w-8 h-8 rounded-lg bg-gray-900 hover:bg-white hover:text-green-600 flex items-center justify-center transition" title="WhatsApp" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                        <a href="https://www.facebook.com/sahabvoyages" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-gray-900 hover:bg-white hover:text-blue-600 flex items-center justify-center transition" title="Facebook" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <div class="flex gap-3 pt-2 justify-center md:justify-start">
+                        <a href="https://www.tiktok.com/@sahab_voyages?_r=1&_t=ZS-9BDPAlY5mTe" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-lg bg-gray-900 hover:bg-white hover:text-black flex items-center justify-center transition" title="TikTok @sahab_voyages" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://www.instagram.com/sahabvoyages" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-lg bg-gray-900 hover:bg-white hover:text-pink-600 flex items-center justify-center transition" title="Instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/212623945729" target="_blank" class="w-9 h-9 rounded-lg bg-gray-900 hover:bg-white hover:text-green-600 flex items-center justify-center transition" title="WhatsApp" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://www.facebook.com/sahabvoyages" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-lg bg-gray-900 hover:bg-white hover:text-blue-600 flex items-center justify-center transition" title="Facebook" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
                     </div>
                 </div>
             </div>
         </div>
         
         <!-- Copyright -->
-        <div class="text-center mt-16 border-t border-gray-900 pt-8 text-gray-500 font-bold uppercase tracking-widest">
+        <div class="text-center mt-12 border-t border-gray-900 pt-8 text-xs text-gray-500 font-bold uppercase tracking-widest">
             <span data-i18n="footer.copyright">2027 SAHAB VOYAGES. TOUS DROITS RÉSERVÉS.</span>
         </div>
     </footer>
@@ -3254,9 +3477,12 @@
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
 
-        // Custom event tracking function
+        // Custom event tracking function (GA + Meta + Vercel Web Analytics)
         function trackEvent(eventName) {
             try {
+                if (typeof window.va === 'function') {
+                    window.va('event', { name: eventName });
+                }
                 if (typeof gtag === 'function' && window.dataLayer.length > 0) {
                     gtag('event', eventName, {
                         'event_category': 'engagement',
@@ -3284,36 +3510,37 @@
                 });
             }
         }
-        // Simple LCP and CLS measurement
-        new PerformanceObserver((list) => {
-            for (const entry of list.getEntries()) {
-                if (entry.entryType === 'largest-contentful-paint') {
-                    sendToGA({name: 'LCP', value: entry.startTime});
+        try {
+            new PerformanceObserver((list) => {
+                for (const entry of list.getEntries()) {
+                    if (entry.entryType === 'largest-contentful-paint') {
+                        sendToGA({name: 'LCP', value: entry.startTime});
+                    }
                 }
-            }
-        }).observe({type: 'largest-contentful-paint', buffered: true});
+            }).observe({type: 'largest-contentful-paint', buffered: true});
 
-        let clsValue = 0;
-        new PerformanceObserver((list) => {
-            for (const entry of list.getEntries()) {
-                if (!entry.hadRecentInput) {
-                    clsValue += entry.value;
+            let clsValue = 0;
+            new PerformanceObserver((list) => {
+                for (const entry of list.getEntries()) {
+                    if (!entry.hadRecentInput) {
+                        clsValue += entry.value;
+                    }
                 }
-            }
-            sendToGA({name: 'CLS', value: clsValue});
-        }).observe({type: 'layout-shift', buffered: true});
+                sendToGA({name: 'CLS', value: clsValue});
+            }).observe({type: 'layout-shift', buffered: true});
+        } catch (e) {}
     </script>
 
     <!-- IMPROVEMENT: Exit intent modal -->
-    <div id="exitModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:9999; align-items:center; justify-content:center;">
-        <div style="background:white; border-radius:24px; padding:32px 28px; max-width:420px; text-align:center; position:relative; box-shadow:0 25px 50px -12px rgba(0,0,0,0.25); border:2px solid #fbbf24;">
-            <span id="closeExitModal" style="position:absolute; top:12px; right:16px; font-size:28px; cursor:pointer; color:#888; line-height:1;">&times;</span>
-            <div style="width:64px; height:64px; margin:0 auto 16px; border-radius:50%; background:#fef3c7; display:flex; align-items:center; justify-content:center; font-size:32px;">🎁</div>
-            <h3 style="color:var(--sahab-blue); font-weight:900; font-size:22px; margin-bottom:10px;" data-i18n="exit_modal.title">🎁 Réduction exclusive !</h3>
-            <p style="color:#4b5563; font-size:15px; line-height:1.6; margin-bottom:8px;" data-i18n="exit_modal.text">Profitez de <strong>-6%</strong> sur votre premier devis Omra ou voyage. Offre limitée (chambre complète).</p>
-            <p style="color:#d97706; font-size:12px; font-weight:700; margin-bottom:16px;" data-i18n="exit_modal.badge">⚡ Offre valable pour toute réservation immédiate</p>
-            <a href="https://wa.me/212623945729?text=Bonjour%2C%20je%20souhaite%20profiter%20de%20la%20r%C3%A9duction%20exclusive%20de%20-6%25%20sur%20mon%20premier%20devis%20Omra%20ou%20voyage%20(chambre%20compl%C3%A8te)" target="_blank" class="btn-action" style="margin-top:5px; width:100%; display:inline-flex; align-items:center; justify-content:center; gap:8px; font-weight:800; padding:14px 20px; border-radius:14px; background:#16a34a; color:white; text-decoration:none;" onclick="trackEvent('exit_modal_click'); document.getElementById('exitModal').style.display='none';">
-                <i class="fab fa-whatsapp" style="font-size:20px;"></i> <span data-i18n="exit_modal.button">Obtenir -6% sur WhatsApp</span>
+    <div id="exitModal" class="fixed inset-0 bg-black/70 z-[9999] items-center justify-center p-4" style="display:none;" onclick="if(event.target===this)this.style.display='none'">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 w-full max-w-[420px] text-center relative shadow-2xl border-2 border-amber-400">
+            <button type="button" id="closeExitModal" class="absolute top-3 end-4 text-3xl cursor-pointer text-gray-400 hover:text-gray-700 leading-none" aria-label="Fermer">&times;</button>
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-amber-100 flex items-center justify-center text-3xl">🎁</div>
+            <h3 class="text-blue-900 font-black text-xl sm:text-2xl mb-2" data-i18n="exit_modal.title">🎁 Réduction exclusive !</h3>
+            <p class="text-gray-600 text-sm sm:text-base leading-relaxed mb-2" data-i18n="exit_modal.text">Profitez de -6% sur votre premier devis Omra ou voyage. Offre limitée (chambre complète).</p>
+            <p class="text-amber-600 text-xs font-bold mb-5" data-i18n="exit_modal.badge">⚡ Offre valable pour toute réservation immédiate</p>
+            <a id="exitModalWaBtn" href="https://wa.me/212623945729?text=Bonjour%2C%20je%20souhaite%20profiter%20de%20la%20r%C3%A9duction%20exclusive%20de%20-6%25%20sur%20mon%20premier%20devis%20Omra%20ou%20voyage%20(chambre%20compl%C3%A8te)" target="_blank" class="w-full inline-flex items-center justify-center gap-2 font-extrabold px-5 py-3.5 rounded-2xl bg-green-600 hover:bg-green-700 text-white shadow-lg transition no-underline text-sm sm:text-base" onclick="trackEvent('exit_modal_click'); document.getElementById('exitModal').style.display='none';">
+                <i class="fab fa-whatsapp text-xl"></i> <span data-i18n="exit_modal.button">Obtenir -6% sur WhatsApp</span>
             </a>
         </div>
     </div>
@@ -3321,13 +3548,25 @@
         let exitModalShown = false;
         document.addEventListener('mouseout', function(e) {
             if (!exitModalShown && e.clientY < 10) {
-                document.getElementById('exitModal').style.display = 'flex';
+                const modal = document.getElementById('exitModal');
+                const waBtn = document.getElementById('exitModalWaBtn');
+                if (waBtn && typeof currentLanguage !== 'undefined' && currentLanguage === 'ar') {
+                    waBtn.href = 'https://wa.me/212623945729?text=' + encodeURIComponent('السلام عليكم أسفار سحاب، أرغب في الاستفادة من الخصم الحصري -6% على أول طلب عمرة أو رحلة (غرفة كاملة).');
+                }
+                if (modal) modal.style.display = 'flex';
                 exitModalShown = true;
                 trackEvent('exit_intent_show');
             }
         });
-        document.getElementById('closeExitModal').addEventListener('click', function() {
-            document.getElementById('exitModal').style.display = 'none';
+        document.getElementById('closeExitModal')?.addEventListener('click', function() {
+            const modal = document.getElementById('exitModal');
+            if (modal) modal.style.display = 'none';
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const modal = document.getElementById('exitModal');
+                if (modal && modal.style.display === 'flex') modal.style.display = 'none';
+            }
         });
     </script>
 
@@ -3381,9 +3620,16 @@ const translations = {
         'urgency.banner': "⏳ Places limitées pour l'Omra Ramadan 2027 – Réservez maintenant !",
         
         // Hero
+        'hero.trust_badge': 'Agence Agréée – +10 ans d\'expérience',
         'hero.title': 'Omra 2027 & Hajj 2027 au départ du Maroc – Prix Omra et Voyages tout compris',
-        'hero.subtitle': 'Agence de confiance pour Omra 2027, Hajj 2027, visa touristique, circuits et séjours.Découvrez nos forfaits Omra tout compris, billets d’avion et hôtels au départ du Maroc.',
+        'hero.subtitle': 'Agence de confiance pour Omra 2027, Hajj 2027, visa touristique, circuits et séjours. Découvrez nos forfaits Omra tout compris, billets d’avion et hôtels au départ du Maroc.',
         'hero.button': 'Découvrir nos offres',
+        'hero.cta_simulator': 'Simuler mon devis',
+        'stats.years_unit': 'ans',
+        'stats.exp_label': 'D\'expérience depuis 2015',
+        'stats.rating_label': 'Note Google (+127 avis)',
+        'stats.branches_label': 'Agences à Casablanca',
+        'stats.flights_label': 'Vols directs & encadrement',
         
         // Gallery
         'gallery.title': 'Immortalisez vos moments spirituels avec Sahab Voyages',
@@ -3407,6 +3653,11 @@ const translations = {
         'offers.title': 'Nos offres de voyage et services sur mesure',
         'offers.all': 'Tout',
         'offers.tickets_hotels': 'Billets & Hôtels',
+        'offers.empty_title': 'Aucune offre trouvée',
+        'offers.empty_desc': 'Essayez un autre mot-clé ou réinitialisez le filtre pour voir toutes nos offres.',
+        'offers.empty_reset': 'Afficher toutes les offres',
+        'faq.empty_title': 'Aucune question ne correspond à votre recherche.',
+        'faq.empty_reset': 'Tout afficher',
         
         // FAQ
         'faq.main_title': 'Questions fréquentes sur l\'Omra, le Hajj 2027, les visas et les voyages',
@@ -3504,6 +3755,16 @@ const translations = {
         'contact.whatsapp': 'WhatsApp',
         'contact.main_office': 'Bureau Principal',
         'contact.branch_ainchock': 'Succursale Ain Chock',
+        'contact.form_title': 'Demande de devis rapide',
+        'contact.form_subtitle': 'Remplissez vos informations et recevez une réponse immédiate sur WhatsApp.',
+        'contact.form_name': 'Nom complet',
+        'contact.form_phone': 'Téléphone / WhatsApp',
+        'contact.form_service': 'Service souhaité',
+        'contact.form_branch': 'Agence préférée',
+        'contact.form_msg': 'Détails (dates, nombre de personnes...)',
+        'contact.form_submit': 'Envoyer ma demande sur WhatsApp',
+        'contact.map_bernoussi': 'Siège Sidi Bernoussi',
+        'contact.map_ainchock': 'Agence Ain Chock',
         
         // Footer
         'footer.tagline': 'L\'excellence au service de vos voyages',
@@ -3680,9 +3941,16 @@ const translations = {
         'urgency.banner': '⏳ أماكن محدودة لعمرة رمضان 2027 – احجز الآن !',
         
         // Hero
+        'hero.trust_badge': 'وكالة معتمدة – أكثر من 10 سنوات خبرة',
         'hero.title': 'عمرة 2027 وحج 2027 انطلاقًا من المغرب – أسعار العمرة ورحلات شاملة',
-        'hero.subtitle': 'وكالة موثوقة لعمرة 2027، حج 2027، فيزا سياحية، جولات وإقامات. اكتشف باقات عمرة شاملة، تذاكر الطيران والفنادق من المغرب',
+        'hero.subtitle': 'وكالة موثوقة لعمرة 2027، حج 2027، فيزا سياحية، جولات وإقامات. اكتشف باقات عمرة شاملة، تذاكر الطيران والفنادق من المغرب.',
         'hero.button': 'اكتشف عروضنا',
+        'hero.cta_simulator': 'احسب تكلفة رحلتك',
+        'stats.years_unit': 'سنوات',
+        'stats.exp_label': 'خبرة متواصلة منذ 2015',
+        'stats.rating_label': 'تقييم جوجل (+127 رأي)',
+        'stats.branches_label': 'فرعان بالدار البيضاء',
+        'stats.flights_label': 'رحلات مباشرة وتأطير مستمر',
         
         // Gallery
         'gallery.title': 'خلد لحظاتك الروحانية مع أسفار سحاب',
@@ -3706,6 +3974,11 @@ const translations = {
         'offers.title': 'عروض السفر والخدمات حسب الطلب',
         'offers.all': 'الكل',
         'offers.tickets_hotels': 'تذاكر وفنادق',
+        'offers.empty_title': 'لم يتم العثور على أي عرض',
+        'offers.empty_desc': 'جرب كلمة بحث أخرى أو أعد ضبط الفلتر لعرض جميع العروض والخدمات.',
+        'offers.empty_reset': 'عرض جميع العروض',
+        'faq.empty_title': 'لا توجد أسئلة مطابقة لبحثك.',
+        'faq.empty_reset': 'عرض جميع الأسئلة',
         
         // FAQ
         
@@ -3805,6 +4078,16 @@ const translations = {
         'contact.whatsapp': 'واتساب',
         'contact.main_office': 'المكتب الرئيسي',
         'contact.branch_ainchock': 'فرع عين الشق',
+        'contact.form_title': 'طلب عرض سعر سريع',
+        'contact.form_subtitle': 'أدخل معلوماتك واحصل على رد واستشارة فورية عبر واتساب.',
+        'contact.form_name': 'الاسم الكامل',
+        'contact.form_phone': 'رقم الهاتف / واتساب',
+        'contact.form_service': 'الخدمة المطلوبة',
+        'contact.form_branch': 'الفرع المفضل',
+        'contact.form_msg': 'تفاصيل إضافية (التواريخ، عدد المسافرين...)',
+        'contact.form_submit': 'إرسال الطلب عبر واتساب',
+        'contact.map_bernoussi': 'المقر الرئيسي البرنوصي',
+        'contact.map_ainchock': 'فرع عين الشق',
         
         // Footer (arabe)
         'footer.tagline': 'التميز في خدمة سفركم',
@@ -3941,8 +4224,17 @@ const translations = {
 };
 
         // ========== FONCTIONS PRINCIPALES ==========
-        
-        
+        let activeOfferCategory = 'all';
+
+        function syncHeaderHeight() {
+            const header = document.getElementById('siteHeader');
+            if (header) {
+                const h = header.offsetHeight;
+                if (h > 40) {
+                    document.documentElement.style.setProperty('--header-offset', h + 'px');
+                }
+            }
+        }
 
         // Afficher une section avec mise à jour du lien d'URL et indicateur actif
         function showSection(id, pushHash = true) {
@@ -3951,9 +4243,18 @@ const translations = {
             
             document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active-section'));
             sec.classList.add('active-section');
+
+            if (id !== 'offer-details') {
+                activeOfferId = null;
+                document.title = currentLanguage === 'fr'
+                    ? 'Omra 2027 Maroc | Prix Omra & Hajj - Agence Sahab Voyages Casablanca'
+                    : 'عمرة 2027 المغرب | أسعار العمرة والحج - وكالة أسفار سحاب الدار البيضاء';
+            }
             
             const mobileMenu = document.getElementById('mobileMenu');
+            const mobileBtn = document.getElementById('mobileMenuBtn');
             if (mobileMenu) mobileMenu.classList.add('hidden');
+            if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
             
             window.scrollTo({ top: 0, behavior: 'smooth' });
             
@@ -3978,6 +4279,7 @@ const translations = {
                     }
                 }
             }
+            syncHeaderHeight();
         }
 
         // Navigation via lien de menu ou bouton
@@ -3988,52 +4290,91 @@ const translations = {
 
         // Basculer le menu mobile
         function toggleMenu() {
-            document.getElementById('mobileMenu').classList.toggle('hidden');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const mobileBtn = document.getElementById('mobileMenuBtn');
+            if (!mobileMenu) return;
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            if (mobileBtn) mobileBtn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+        }
+
+        function updateOffersVisibility() {
+            const searchInput = document.getElementById('offerSearchInput');
+            const clearBtn = document.getElementById('clearOfferSearchBtn');
+            const term = (searchInput?.value || '').trim().toLowerCase();
+            if (clearBtn) {
+                clearBtn.classList.toggle('hidden', term.length === 0);
+            }
+
+            let visibleCount = 0;
+            document.querySelectorAll('.offer-card').forEach(card => {
+                const catMatch = activeOfferCategory === 'all' || card.getAttribute('data-cat') === activeOfferCategory;
+                const offerId = card.getAttribute('data-offer-id');
+                const offerObj = offerId && typeof offersData !== 'undefined' ? offersData[offerId] : null;
+                const searchable = [
+                    card.textContent,
+                    offerObj ? offerObj.titleFr : '',
+                    offerObj ? offerObj.titleAr : '',
+                    offerObj ? offerObj.datesFr : '',
+                    offerObj ? offerObj.datesAr : ''
+                ].join(' ').toLowerCase();
+                const termMatch = !term || searchable.includes(term);
+
+                if (catMatch && termMatch) {
+                    card.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            const countEl = document.getElementById('offersCountText');
+            if (countEl) {
+                countEl.textContent = currentLanguage === 'ar'
+                    ? `${visibleCount} عرض متاح`
+                    : `${visibleCount} offre${visibleCount > 1 ? 's' : ''} disponible${visibleCount > 1 ? 's' : ''}`;
+            }
+
+            const emptyEl = document.getElementById('offersEmptyState');
+            if (emptyEl) {
+                emptyEl.classList.toggle('hidden', visibleCount > 0);
+            }
         }
 
         // Filtrer les offres par catégorie
         function filterOffers(cat) {
+            activeOfferCategory = cat || 'all';
             document.querySelectorAll('.section-tab').forEach(t => {
                 t.classList.remove('active-tab', 'bg-white', 'shadow');
                 t.classList.add('bg-white', 'shadow');
             });
             
-            const activeTab = document.getElementById(`tab-${cat}`);
+            const activeTab = document.getElementById(`tab-${activeOfferCategory}`);
             if (activeTab) {
                 activeTab.classList.add('active-tab');
                 activeTab.classList.remove('bg-white', 'shadow');
             }
             
-            const searchInput = document.getElementById('offerSearchInput');
-            if (searchInput) searchInput.value = '';
-
-            document.querySelectorAll('.offer-card').forEach(card => {
-                if (cat === 'all' || card.getAttribute('data-cat') === cat) {
-                    card.style.display = 'flex';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
+            updateOffersVisibility();
         }
 
         // Recherche instantanée parmi les offres
         function searchOffers(query) {
-            const term = (query || '').trim().toLowerCase();
-            document.querySelectorAll('.offer-card').forEach(card => {
-                const text = card.textContent.toLowerCase();
-                if (!term || text.includes(term)) {
-                    card.style.display = 'flex';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
+            updateOffersVisibility();
+        }
+
+        function clearOfferSearch() {
+            const searchInput = document.getElementById('offerSearchInput');
+            if (searchInput) searchInput.value = '';
+            updateOffersVisibility();
         }
 
         // Filtrer depuis le menu mobile ou le footer
         function filterFromMenu(cat, e) {
             if (e && e.preventDefault) e.preventDefault();
             const mobileMenu = document.getElementById('mobileMenu');
+            const mobileBtn = document.getElementById('mobileMenuBtn');
             if (mobileMenu) mobileMenu.classList.add('hidden');
+            if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
             showSection('offers', true);
             
             setTimeout(() => {
@@ -4048,6 +4389,25 @@ const translations = {
             }, 100);
         }
 
+        // Localiser les titres et sous-titres des 29 cartes d'offres selon la langue
+        function localizeOfferCards(lang) {
+            if (typeof offersData === 'undefined') return;
+            const isAr = lang === 'ar';
+            document.querySelectorAll('.offer-card').forEach(card => {
+                const id = card.getAttribute('data-offer-id');
+                const offer = id ? offersData[id] : null;
+                if (!offer) return;
+                const titleEl = card.querySelector('h3');
+                const subEl = card.querySelector(':scope > div:nth-child(2) > p');
+                const imgEl = card.querySelector('img');
+                const localTitle = isAr ? (offer.titleAr || offer.titleFr) : (offer.titleFr || offer.titleAr);
+                const localDates = isAr ? (offer.datesAr || offer.datesFr) : (offer.datesFr || offer.datesAr);
+                if (titleEl && localTitle) titleEl.textContent = localTitle;
+                if (subEl && localDates) subEl.textContent = localDates;
+                if (imgEl && localTitle) imgEl.alt = localTitle;
+            });
+        }
+
         // Définir la langue (supporte 'fr' et 'ar')
         function setLanguage(lang) {
             currentLanguage = lang;
@@ -4059,7 +4419,9 @@ const translations = {
             document.documentElement.dir = currentLanguage === 'ar' ? 'rtl' : 'ltr';
             
             const mobileMenu = document.getElementById('mobileMenu');
+            const mobileBtn = document.getElementById('mobileMenuBtn');
             if (mobileMenu) mobileMenu.classList.add('hidden');
+            if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
             
             // Mettre à jour les indicateurs de langue
             const langDesktop = document.getElementById('currentLang');
@@ -4074,8 +4436,12 @@ const translations = {
                     element.textContent = translations[currentLanguage][key];
                 }
             });
+
+            // Localiser les cartes d'offres et le compteur
+            localizeOfferCards(currentLanguage);
+            updateOffersVisibility();
             
-            // Mettre à jour le placeholder de recherche
+            // Mettre à jour les placeholders
             const searchInput = document.getElementById('offerSearchInput');
             if (searchInput) {
                 searchInput.placeholder = currentLanguage === 'fr' 
@@ -4090,10 +4456,17 @@ const translations = {
                     : 'ابحث في الأسئلة الشائعة (عمرة، فيزا، حجز...)';
             }
 
-            // Mettre à jour le titre de la page
-            document.title = currentLanguage === 'fr' 
-                ? 'Omra 2027 Maroc | Prix Omra & Hajj - Agence Sahab Voyages Casablanca' 
-                : 'عمرة 2027 المغرب | أسعار العمرة والحج - وكالة أسفار سحاب الدار البيضاء';
+            const qcName = document.getElementById('qcName');
+            if (qcName) qcName.placeholder = currentLanguage === 'fr' ? 'Votre nom complet...' : 'الاسم الكامل...';
+            const qcMessage = document.getElementById('qcMessage');
+            if (qcMessage) qcMessage.placeholder = currentLanguage === 'fr' ? 'Dates souhaitées, nombre de personnes...' : 'التواريخ المطلوبة، عدد الأشخاص...';
+
+            // Mettre à jour le titre de la page (hors page détail d'offre)
+            if (!activeOfferId) {
+                document.title = currentLanguage === 'fr' 
+                    ? 'Omra 2027 Maroc | Prix Omra & Hajj - Agence Sahab Voyages Casablanca' 
+                    : 'عمرة 2027 المغرب | أسعار العمرة والحج - وكالة أسفار سحاب الدار البيضاء';
+            }
 
             // Mettre à jour les calculs de l'estimateur
             calculateEstimate();
@@ -4102,6 +4475,8 @@ const translations = {
             if (activeOfferId && typeof renderOfferDetails === 'function') {
                 renderOfferDetails(activeOfferId);
             }
+
+            syncHeaderHeight();
         }
 
         // Basculer entre français et arabe
@@ -4133,9 +4508,18 @@ const translations = {
             if (room === 'triple') base += 1200;
             else if (room === 'double') base += 2800;
 
+            const total = base * persons;
             const formattedPrice = base.toLocaleString('fr-FR');
+            const formattedTotal = total.toLocaleString('fr-FR');
             const displayEl = document.getElementById('estPriceDisplay');
             if (displayEl) displayEl.textContent = formattedPrice;
+
+            const totalDisplayEl = document.getElementById('estTotalPriceDisplay');
+            if (totalDisplayEl) {
+                totalDisplayEl.textContent = currentLanguage === 'ar'
+                    ? `المجموع (${persons}): ${formattedTotal} درهم`
+                    : `Total (${persons} pers.) : ${formattedTotal} MAD`;
+            }
 
             const summaryEl = document.getElementById('estDetailsSummary');
             if (summaryEl) {
@@ -4152,23 +4536,24 @@ const translations = {
             const persons = document.getElementById('estPersons')?.value || '2';
             const city = document.getElementById('estCity')?.selectedOptions[0]?.text || 'Casablanca';
             const price = document.getElementById('estPriceDisplay')?.textContent || '17,500';
+            const total = document.getElementById('estTotalPriceDisplay')?.textContent || '';
 
             const msg = currentLanguage === 'ar'
-                ? `السلام عليكم وكالة أسفار سحاب، قمت بحساب تقدير عمرة عبر الموقع وأرغب في تأكيد التفاصيل:\n` +
+                ? `السلام عليكم وكالة أسفار سحاب، قمت بحساب تقدير عمرة عبر الموقع وأرغب في الاستفادة من عرض -6% (غرفة كاملة):\n` +
                   `🕋 الموسم: ${season}\n` +
                   `🏨 الفندق: ${hotel}\n` +
                   `🛏️ نوع الغرفة: ${room}\n` +
                   `👥 عدد المعتمرين: ${persons}\n` +
                   `✈️ مطار الإقلاع: ${city}\n` +
-                  `💰 التكلفة المقدرة: ${price} درهم/للفرد\n` +
+                  `💰 التكلفة التقديرية: ${price} درهم/للفرد (${total})\n` +
                   `المرجو تزويدي بالبرنامج والمقاعد المتاحة. شكراً لكم.`
-                : `Bonjour Sahab Voyages, j'ai simulé un devis Omra sur votre site et je souhaite confirmer les disponibilités :\n` +
+                : `Bonjour Sahab Voyages, j'ai simulé un devis Omra sur votre site et je souhaite profiter de -6% (chambre complète) :\n` +
                   `🕋 Période : ${season}\n` +
                   `🏨 Formule : ${hotel}\n` +
                   `🛏️ Chambre : ${room}\n` +
                   `👥 Nombre de pèlerins : ${persons}\n` +
                   `✈️ Départ : ${city}\n` +
-                  `💰 Estimation : ${price} MAD / personne\n` +
+                  `💰 Estimation : ${price} MAD / personne (${total})\n` +
                   `Pouvez-vous me transmettre le programme complet et les prochaines dates ? Merci.`;
 
             const url = `https://wa.me/212623945729?text=${encodeURIComponent(msg)}`;
@@ -4248,17 +4633,15 @@ const translations = {
         }
 
         function resetChecklist() {
-            const promptMsg = currentLanguage === 'ar' ? 'هل تريد حقاً إعادة ضبط قائمة حقيبة السفر؟' : 'Voulez-vous vraiment réinitialiser votre liste de bagages ?';
-            if (confirm(promptMsg)) {
-                try {
-                    localStorage.removeItem('sahab_checklist');
-                } catch (e) {}
-                document.querySelectorAll('.checklist-checkbox').forEach(cb => {
-                    cb.checked = false;
-                    cb.closest('.checklist-item')?.classList.remove('checked');
-                });
-                updateChecklistProgress();
-            }
+            try {
+                localStorage.removeItem('sahab_checklist');
+            } catch (e) {}
+            document.querySelectorAll('.checklist-checkbox').forEach(cb => {
+                cb.checked = false;
+                cb.closest('.checklist-item')?.classList.remove('checked');
+            });
+            updateChecklistProgress();
+            showToast(currentLanguage === 'ar' ? 'تمت إعادة ضبط قائمة الحقيبة' : 'Liste de valise réinitialisée');
         }
 
         // ========== FAQ ACCORDION & SEARCH LOGIC ==========
@@ -4276,11 +4659,16 @@ const translations = {
 
         function filterFaqQuestions(query) {
             const term = (query || '').trim().toLowerCase();
+            const clearBtn = document.getElementById('clearFaqSearchBtn');
+            if (clearBtn) clearBtn.classList.toggle('hidden', term.length === 0);
+
+            let totalVisible = 0;
             document.querySelectorAll('.faq-item').forEach(item => {
                 const text = item.textContent.toLowerCase();
                 if (!term || text.includes(term)) {
                     item.style.display = 'block';
                     if (term) item.classList.add('open');
+                    totalVisible++;
                 } else {
                     item.style.display = 'none';
                 }
@@ -4289,6 +4677,58 @@ const translations = {
                 const visible = cat.querySelectorAll('.faq-item:not([style*="display: none"])');
                 cat.style.display = visible.length > 0 ? 'block' : 'none';
             });
+
+            const emptyEl = document.getElementById('faqEmptyState');
+            if (emptyEl) emptyEl.classList.toggle('hidden', totalVisible > 0);
+        }
+
+        function clearFaqSearch() {
+            const input = document.getElementById('faqSearchInput');
+            if (input) input.value = '';
+            filterFaqQuestions('');
+        }
+
+        // ========== CONTACT FORM & MAP SWITCHER ==========
+        function submitQuickContact(e) {
+            if (e && e.preventDefault) e.preventDefault();
+            const name = document.getElementById('qcName')?.value.trim() || '';
+            const phone = document.getElementById('qcPhone')?.value.trim() || '';
+            const service = document.getElementById('qcService')?.selectedOptions[0]?.text || '';
+            const branchPhone = document.getElementById('qcBranch')?.value || '212623945729';
+            const message = document.getElementById('qcMessage')?.value.trim() || '-';
+
+            const waMsg = currentLanguage === 'ar'
+                ? `السلام عليكم أسفار سحاب، طلب عرض سعر جديد من الموقع:\n` +
+                  `👤 الاسم: ${name}\n` +
+                  `📞 الهاتف: ${phone}\n` +
+                  `🧳 الخدمة: ${service}\n` +
+                  `📝 التفاصيل: ${message}`
+                : `Bonjour Sahab Voyages, nouvelle demande de devis depuis le site :\n` +
+                  `👤 Nom : ${name}\n` +
+                  `📞 Téléphone : ${phone}\n` +
+                  `🧳 Service : ${service}\n` +
+                  `📝 Détails : ${message}`;
+
+            trackEvent('contact_quick_form_submit');
+            window.open(`https://wa.me/${branchPhone}?text=${encodeURIComponent(waMsg)}`, '_blank');
+        }
+
+        function switchContactMap(branch) {
+            const frame = document.getElementById('contactMapFrame');
+            const btnBernoussi = document.getElementById('mapBtnBernoussi');
+            const btnAinchock = document.getElementById('mapBtnAinchock');
+            if (!frame) return;
+
+            if (branch === 'ainchock') {
+                frame.src = 'https://www.google.com/maps?q=Ain+Chock,+Casablanca,+Morocco&output=embed';
+                if (btnAinchock) btnAinchock.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-black bg-blue-900 text-white shadow transition cursor-pointer';
+                if (btnBernoussi) btnBernoussi.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-black bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer';
+            } else {
+                frame.src = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3323.987618178081!2d-7.589123884797123!3d33.58512998073435!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzPCsDM1JzA2LjUiTiA3wrAzNScxNC4xIlc!5e0!3m2!1sfr!2sma!4v1645471234567!5m2!1sfr!2sma';
+                if (btnBernoussi) btnBernoussi.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-black bg-blue-900 text-white shadow transition cursor-pointer';
+                if (btnAinchock) btnAinchock.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-black bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer';
+            }
+            trackEvent(`map_switch_${branch}`);
         }
 
         // ========== OFFERS DATA & DEDICATED DETAILS VIEW ==========
@@ -5155,7 +5595,7 @@ const translations = {
             }
         }
 
-        // Scroll progress bar
+        // Scroll progress bar & Back-to-top button visibility
         window.addEventListener('scroll', () => {
             const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
             const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
@@ -5167,7 +5607,22 @@ const translations = {
                     progressBar.style.opacity = winScroll > 10 ? '1' : '0';
                 }
             }
-        });
+            const topBtn = document.getElementById('backToTopBtn');
+            if (topBtn) {
+                topBtn.classList.toggle('visible', winScroll > 320);
+            }
+        }, { passive: true });
+
+        // Sync header height and close mobile menu on desktop resize
+        window.addEventListener('resize', () => {
+            syncHeaderHeight();
+            if (window.innerWidth >= 1280) {
+                const mobileMenu = document.getElementById('mobileMenu');
+                const mobileBtn = document.getElementById('mobileMenuBtn');
+                if (mobileMenu) mobileMenu.classList.add('hidden');
+                if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
+            }
+        }, { passive: true });
 
         // ========== INITIALISATION ==========
         window.addEventListener('DOMContentLoaded', function() {
@@ -5193,6 +5648,11 @@ const translations = {
             filterOffers('all');
             calculateEstimate();
             initChecklist();
+            syncHeaderHeight();
+
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(syncHeaderHeight).catch(() => {});
+            }
 
             // Enregistrement du Service Worker pour PWA et mise en cache rapide
             if ('serviceWorker' in navigator) {
