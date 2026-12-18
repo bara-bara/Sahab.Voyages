@@ -19,8 +19,8 @@ app.use((req, res, next) => {
   next();
 });
 
-// Serve static assets with appropriate caching
-app.use(express.static(__dirname, {
+// Serve static assets with appropriate caching (public/ and root)
+const staticOptions = {
   maxAge: '1d',
   setHeaders: (res, path) => {
     if (path.endsWith('.html')) {
@@ -29,7 +29,9 @@ app.use(express.static(__dirname, {
       res.setHeader('Cache-Control', 'public, max-age=3600');
     }
   }
-}));
+};
+app.use(express.static(join(__dirname, 'public'), staticOptions));
+app.use(express.static(__dirname, staticOptions));
 
 // Fallback to index.html for all other routes
 app.get('*', (req, res) => {
