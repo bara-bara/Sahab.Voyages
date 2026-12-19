@@ -485,7 +485,7 @@
             -webkit-text-size-adjust: 100%;
         }
         html[lang="ar"] {
-            font-size: 18.5px;
+            font-size: 16.5px;
         }
 
         /* Language Direction & Fluid Fonts */
@@ -507,16 +507,30 @@
             margin: 0;
         }
         html[lang="ar"] body {
-            line-height: 1.85;
-            font-size: 1.02rem;
+            line-height: 1.75;
+            font-size: 1rem;
         }
         html[lang="ar"] .text-xs {
-            font-size: 0.85rem;
-            line-height: 1.6;
+            font-size: 0.78rem;
+            line-height: 1.45;
         }
         html[lang="ar"] .text-sm {
-            font-size: 0.95rem;
-            line-height: 1.68;
+            font-size: 0.88rem;
+            line-height: 1.58;
+        }
+
+        /* Prevent BiDi number reversal on prices in RTL (e.g. keep 15 300 DH, never DH 300 15) */
+        .offer-card .text-emerald-700,
+        .price-ltr,
+        #estPriceDisplay {
+            direction: ltr;
+            unicode-bidi: isolate;
+            display: inline-block;
+        }
+        html[lang="ar"] td.text-emerald-700 {
+            direction: ltr;
+            unicode-bidi: isolate;
+            text-align: right;
         }
 
         main#mainContent {
@@ -536,9 +550,9 @@
             line-height: 1.25;
         }
         html[lang="ar"] .nav-link {
-            font-size: 1.06rem;
+            font-size: 0.98rem;
             font-weight: 800;
-            padding: 0.45rem 0.18rem;
+            padding: 0.45rem 0.2rem;
         }
         .nav-link.active-link {
             color: var(--sahab-blue) !important;
@@ -559,7 +573,7 @@
             transition: all 0.2s ease;
         }
         html[lang="ar"] .mobile-nav-link {
-            font-size: 1.15rem;
+            font-size: 1.04rem;
         }
         .mobile-nav-link.active-link {
             background-color: #eff6ff !important;
@@ -620,8 +634,8 @@
             margin-inline: auto;
         }
         html[lang="ar"] .hero-section h1 {
-            font-size: clamp(2.15rem, 4.7vw, 4.1rem);
-            line-height: 1.38;
+            font-size: clamp(1.9rem, 4.2vw, 3.65rem);
+            line-height: 1.35;
             letter-spacing: 0;
         }
         .hero-section .hero-subtitle-text {
@@ -632,15 +646,15 @@
             text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
         }
         html[lang="ar"] .hero-section .hero-subtitle-text {
-            font-size: clamp(1.12rem, 1.85vw, 1.38rem);
-            line-height: 1.8;
+            font-size: clamp(1rem, 1.55vw, 1.22rem);
+            line-height: 1.72;
         }
         .hero-cta-btn {
             font-size: clamp(1.02rem, 1.5vw, 1.2rem);
             padding: clamp(0.88rem, 1.5vw, 1.15rem) clamp(1.75rem, 3.2vw, 2.75rem);
         }
         html[lang="ar"] .hero-cta-btn {
-            font-size: clamp(1.08rem, 1.65vw, 1.26rem);
+            font-size: clamp(0.98rem, 1.4vw, 1.14rem);
         }
         
         /* ========== OFFRE CARDS ========== */
@@ -667,13 +681,24 @@
             flex-grow: 1;
             padding: 1.25rem 1.35rem 1.35rem !important;
         }
+        .offer-card .p-8 > div:first-child {
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
+        .offer-card .p-8 > div:first-child > span:first-child {
+            white-space: normal;
+            overflow: visible;
+            text-overflow: unset;
+            max-width: 100%;
+            line-height: 1.35;
+        }
         .offer-card h3 {
             font-size: clamp(1.14rem, 1.45vw, 1.28rem);
             line-height: 1.4;
         }
         html[lang="ar"] .offer-card h3 {
-            font-size: clamp(1.2rem, 1.6vw, 1.36rem);
-            line-height: 1.5;
+            font-size: clamp(1.06rem, 1.35vw, 1.18rem);
+            line-height: 1.45;
         }
         
         .image-container {
@@ -718,7 +743,7 @@
             line-height: 1.3;
         }
         html[lang="ar"] .btn-action, html[lang="ar"] .btn-visa {
-            font-size: clamp(1.02rem, 1.28vw, 1.08rem);
+            font-size: clamp(0.9rem, 1.1vw, 0.96rem);
         }
         .btn-action:hover, .btn-visa:hover {
             background-color: #003680 !important;
@@ -743,8 +768,8 @@
             flex-shrink: 0;
         }
         html[lang="ar"] .section-tab {
-            font-size: 1rem;
-            padding: 10px 20px;
+            font-size: 0.92rem;
+            padding: 9px 18px;
         }
         .active-tab { 
             background: var(--sahab-blue); 
@@ -921,8 +946,8 @@
             line-height: 1.45;
         }
         html[lang="ar"] .faq-accordion-header h4 {
-            font-size: clamp(1.12rem, 1.7vw, 1.3rem);
-            line-height: 1.55;
+            font-size: clamp(1.02rem, 1.5vw, 1.18rem);
+            line-height: 1.5;
         }
         .faq-accordion-chevron {
             transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -1025,8 +1050,8 @@
         }
         html[lang="ar"] .blog-article p,
         html[lang="ar"] .blog-article li {
-            font-size: clamp(1.02rem, 1.4vw, 1.14rem);
-            line-height: 1.9;
+            font-size: clamp(0.96rem, 1.25vw, 1.06rem);
+            line-height: 1.82;
         }
         .blog-tip {
             background: #f0f9ff;
@@ -1081,8 +1106,8 @@
             margin-bottom: 0.5rem;
         }
         html[lang="ar"] .vlog-title {
-            font-size: clamp(1.18rem, 1.55vw, 1.3rem);
-            line-height: 1.55;
+            font-size: clamp(1.06rem, 1.35vw, 1.16rem);
+            line-height: 1.48;
         }
         .vlog-meta {
             font-size: 0.85rem;
@@ -1100,8 +1125,8 @@
             flex-grow: 1;
         }
         html[lang="ar"] .vlog-description {
-            font-size: 1.02rem;
-            line-height: 1.75;
+            font-size: 0.95rem;
+            line-height: 1.68;
         }
         
         /* ========== TABS CONTAINER ========== */
@@ -1135,7 +1160,7 @@
             flex-shrink: 0;
         }
         html[lang="ar"] .lang-switcher {
-            font-size: 0.96rem;
+            font-size: 0.88rem;
         }
         .lang-switcher:hover { 
             border-color: var(--sahab-blue); 
@@ -1171,10 +1196,10 @@
 
         @media (max-width: 767px) {
             html {
-                font-size: 17px;
+                font-size: 16.5px;
             }
             html[lang="ar"] {
-                font-size: 19.5px;
+                font-size: 16.8px;
             }
             body {
                 font-size: 1rem;
@@ -1187,8 +1212,8 @@
                 padding: 6px 12px !important;
             }
             html[lang="ar"] .lang-switcher {
-                font-size: 0.94rem !important;
-                padding: 7px 13px !important;
+                font-size: 0.86rem !important;
+                padding: 6px 12px !important;
             }
             .tabs-container {
                 justify-content: flex-start;
@@ -1201,8 +1226,8 @@
                 font-weight: 700;
             }
             html[lang="ar"] .section-tab {
-                padding: 10px 18px;
-                font-size: 1.02rem;
+                padding: 8px 15px;
+                font-size: 0.88rem;
                 font-weight: 800;
             }
             .hero-section {
@@ -1234,52 +1259,65 @@
 
         @media (max-width: 639px) {
             .text-xs {
-                font-size: 0.875rem !important;
-                line-height: 1.5 !important;
+                font-size: 0.84rem !important;
+                line-height: 1.48 !important;
             }
             .text-sm {
-                font-size: 0.96rem !important;
-                line-height: 1.6 !important;
+                font-size: 0.92rem !important;
+                line-height: 1.56 !important;
             }
             .text-base {
-                font-size: 1.05rem !important;
-                line-height: 1.65 !important;
+                font-size: 1rem !important;
+                line-height: 1.6 !important;
             }
             .text-lg {
-                font-size: 1.16rem !important;
-                line-height: 1.5 !important;
+                font-size: 1.1rem !important;
+                line-height: 1.48 !important;
             }
             .text-xl {
-                font-size: 1.28rem !important;
+                font-size: 1.18rem !important;
                 line-height: 1.4 !important;
             }
             .text-2xl {
-                font-size: 1.65rem !important;
+                font-size: 1.5rem !important;
                 line-height: 1.32 !important;
             }
             html[lang="ar"] .text-xs {
-                font-size: 0.95rem !important;
-                line-height: 1.65 !important;
+                font-size: 0.8rem !important;
+                line-height: 1.45 !important;
             }
             html[lang="ar"] .text-sm {
-                font-size: 1.04rem !important;
-                line-height: 1.72 !important;
+                font-size: 0.9rem !important;
+                line-height: 1.55 !important;
             }
             html[lang="ar"] .text-base {
-                font-size: 1.12rem !important;
-                line-height: 1.75 !important;
-            }
-            html[lang="ar"] .text-lg {
-                font-size: 1.22rem !important;
+                font-size: 0.98rem !important;
                 line-height: 1.6 !important;
             }
+            html[lang="ar"] .text-lg {
+                font-size: 1.06rem !important;
+                line-height: 1.5 !important;
+            }
             html[lang="ar"] .text-xl {
-                font-size: 1.34rem !important;
-                line-height: 1.48 !important;
+                font-size: 1.14rem !important;
+                line-height: 1.42 !important;
             }
             html[lang="ar"] .text-2xl {
-                font-size: 1.72rem !important;
-                line-height: 1.38 !important;
+                font-size: 1.45rem !important;
+                line-height: 1.34 !important;
+            }
+            html[lang="ar"] .offer-card h3 {
+                font-size: 1.08rem;
+                line-height: 1.45;
+            }
+            html[lang="ar"] .btn-action,
+            html[lang="ar"] .btn-visa {
+                font-size: 0.88rem;
+                padding: 9px 12px;
+            }
+            html[lang="ar"] #urgencyBannerText {
+                font-size: 0.82rem;
+                line-height: 1.45;
             }
         }
         
@@ -5392,9 +5430,11 @@ const translations = {
 
             const totalDisplayEl = document.getElementById('estTotalPriceDisplay');
             if (totalDisplayEl) {
-                totalDisplayEl.textContent = currentLanguage === 'ar'
-                    ? `المجموع (${persons}): ${formattedTotal} درهم`
-                    : `Total (${persons} pers.) : ${formattedTotal} MAD`;
+                if (currentLanguage === 'ar') {
+                    totalDisplayEl.innerHTML = `المجموع (${persons}): <span class="price-ltr" dir="ltr">${formattedTotal}</span> درهم`;
+                } else {
+                    totalDisplayEl.textContent = `Total (${persons} pers.) : ${formattedTotal} MAD`;
+                }
             }
 
             const summaryEl = document.getElementById('estDetailsSummary');
@@ -9685,7 +9725,7 @@ const translations = {
                                     ${tier.prices.map(p => `
                                         <div class="bg-white rounded-xl p-3 border border-slate-200 text-center shadow-xs">
                                             <div class="text-xs font-bold text-slate-500 mb-1">${isAr ? p.typeAr : p.typeFr}</div>
-                                            <div class="text-base md:text-lg font-black text-blue-900">${p.price}</div>
+                                            <div class="text-base md:text-lg font-black text-blue-900 price-ltr" dir="ltr">${p.price}</div>
                                         </div>
                                     `).join('')}
                                 </div>
